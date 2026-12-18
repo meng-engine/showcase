@@ -47,4 +47,4 @@ lean-bridge = { forward = ["omui.sdk/lean", "omui.sdk/accessibility-bridge"] }
 lean-agent  = { forward = ["omui.sdk/lean", "omui.sdk/agent"] }
 
 [dependencies]
-omui.sdk = { git = "https://github.com/meng-engine/omui", rev = "7d46385d6984c34a44b0930a027684f5af6eaa02", default-features = false }
+omui.sdk = { git = "https://github.com/meng-engine/omui", rev = "fa34c3106845cc5beac6b75649986dd956c2ba03", default-features = false }
