@@ -1,0 +1,67 @@
+# S5 — openmui's film (D-51; promo-video design): sixty seconds at 60 frames
+# a second and a fifteen-second cut, made with openmui. The film is data —
+# a timeline a cut (*.timeline.xdef.ts), its lines, its score and sounds —
+# and scene code: every shot is a live openmui scene drawn on the headless
+# host from its own time, so any frame renders on its own, the same bytes
+# every time. `promo-video` renders it (WebM: VP9 and Opus; Y4M; PNG), draws
+# a frame, and checks it against the acceptance (§5.1).
+#
+#   mcpp run --release -p showcase.promo_video -- render promo --out promo.webm
+#   mcpp run --release -p showcase.promo_video -- still promo --frame 1800 --out wall.png
+#   mcpp run --release -p showcase.promo_video -- check promo
+[package]
+namespace   = "showcase"
+name        = "promo_video"
+version     = "0.1.0"
+description = "S5, openmui's film: every shot a live openmui scene, the film a timeline, rendered deterministically and checked against its acceptance"
+license     = "Apache-2.0"
+
+[package.metadata.openmui]
+maturity = "preview"  # release plan §2.1: stable, preview or experimental (lint maturity)
+separate = "product: the promo video showcase"
+kind = "showcase"
+profile = "film"  # its profile (D-207): what omui doctor holds it to
+
+[targets.showcase-promo-video]
+kind = "lib"
+
+[targets.promo-video]
+kind = "bin"
+main = "src/main.cpp"
+
+[build]
+sources  = ["src/*.cppm", "src/*.cpp", "src/shots/*.cpp", "code/*.cpp"]
+cxxflags = ["-ffp-contract=off", "-fno-fast-math"]
+
+[dependencies]
+mlibs.text.fonts = { git = "https://github.com/meng-engine/mlibs", rev = "c2c1cb45ef8c40e201b21603bba858907fcc660a" }  # every script it shows carried with it (D-214)
+mrender.text = { git = "https://github.com/meng-engine/mrender", rev = "5f215988ec1d154039e839f9f827d9695df27da9" }
+sunrisepeak.hanim.core = { git = "https://github.com/Sunrisepeak/hanim", rev = "f5cffee1a4f3411f17ba7a78747f33f213b8f1d8" }
+mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "c2c1cb45ef8c40e201b21603bba858907fcc660a" }
+omui.sdk = { git = "https://github.com/meng-engine/omui", rev = "e5e385d956013f4adc657d10e491c169df7473d0" }
+mlibs.text.harfbuzz = { git = "https://github.com/meng-engine/mlibs", rev = "c2c1cb45ef8c40e201b21603bba858907fcc660a" }  # the shaper its shots' fonts are read with
+omui.theme = { git = "https://github.com/meng-engine/omui", rev = "e5e385d956013f4adc657d10e491c169df7473d0" }
+sunrisepeak.hanim.timeline = { git = "https://github.com/Sunrisepeak/hanim", rev = "f5cffee1a4f3411f17ba7a78747f33f213b8f1d8" }
+meng.video = { git = "https://github.com/meng-engine/meng", rev = "319396b49264f429a2c64c9ec203a5660c8d0bb7" }
+"meng.video.webm" = { git = "https://github.com/meng-engine/meng", rev = "319396b49264f429a2c64c9ec203a5660c8d0bb7" }
+meng.audio = { git = "https://github.com/meng-engine/meng", rev = "319396b49264f429a2c64c9ec203a5660c8d0bb7" }
+omui.ui.canvas = { git = "https://github.com/meng-engine/omui", rev = "e5e385d956013f4adc657d10e491c169df7473d0" }
+omui.ui.timeline = { git = "https://github.com/meng-engine/omui", rev = "e5e385d956013f4adc657d10e491c169df7473d0" }
+omui.abi = { git = "https://github.com/meng-engine/omui", rev = "e5e385d956013f4adc657d10e491c169df7473d0" }
+omui.lang = { git = "https://github.com/meng-engine/omui", rev = "e5e385d956013f4adc657d10e491c169df7473d0" }
+"omui.lang.js" = { git = "https://github.com/meng-engine/omui", rev = "e5e385d956013f4adc657d10e491c169df7473d0" }
+"omui.lang.ts" = { git = "https://github.com/meng-engine/omui", rev = "e5e385d956013f4adc657d10e491c169df7473d0" }  # --dir: an edited data module evaluated
+mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "c2c1cb45ef8c40e201b21603bba858907fcc660a" }
+mlibs.xdef = { git = "https://github.com/meng-engine/mlibs", rev = "c2c1cb45ef8c40e201b21603bba858907fcc660a" }  # a snapshot's format checked first (D-209)
+omui.gallery.markdown_wall = { git = "https://github.com/meng-engine/omui", rev = "e5e385d956013f4adc657d10e491c169df7473d0" }
+omui.gallery.style_gallery = { git = "https://github.com/meng-engine/omui", rev = "e5e385d956013f4adc657d10e491c169df7473d0" }
+showcase.widget_breakout = { path = "../widget-breakout" }
+"showcase.widget_breakout.headless" = { path = "../widget-breakout/headless" }  # its simulation (src/sim)
+mcpplibs.cmdline                    = "0.6.0"
+mcpplibs.os                         = "0.4.14"
+
+[build-dependencies]
+omui.build = { git = "https://github.com/meng-engine/omui", rev = "e5e385d956013f4adc657d10e491c169df7473d0", host-module = true }
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"

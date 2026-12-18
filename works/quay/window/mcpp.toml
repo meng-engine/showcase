@@ -1,0 +1,46 @@
+# Quay in a window (the FPS slice design, F5): the harbour played with keys and the mouse, the picture drawn on the
+# host's own device (the desktop's SDL_GPU, the page's WebGPU or WebGL2) and heard through the system's output.
+# A member of its own beside `play` (whose signature shot and device tests take SDL_GPU, the native systems' device
+# here): this one runs on the Web too, packed for a page with `dist-toy`.
+[package]
+namespace   = "showcase.quay"
+name        = "window"
+version     = "0.1.0"
+description = "Quay in a window: the harbour played with keys and the mouse, drawn on the host's device, heard; on the desktop and the Web"
+license     = "Apache-2.0"
+repo        = "https://github.com/meng-engine/showcase"
+
+[package.metadata.openmui]
+maturity = "preview"  # release plan §2.1: stable, preview or experimental (lint maturity)
+separate = "platform: Quay's window program, native only (the game itself runs on the Web)"
+
+[targets.showcase-quay-window]
+kind = "lib"
+
+[targets.quay]
+kind = "bin"
+main = "src/entry/main.cpp"
+
+[build]
+sources  = ["src/*.cppm", "src/*.cpp"]
+cxxflags = ["-ffp-contract=off", "-fno-fast-math"]
+
+[dependencies]
+mlibs.text.fonts = { git = "https://github.com/meng-engine/mlibs", rev = "c2c1cb45ef8c40e201b21603bba858907fcc660a" }  # every script it shows carried with it (D-214)
+showcase.quay = { path = ".." }
+omui.sdk = { git = "https://github.com/meng-engine/omui", rev = "e5e385d956013f4adc657d10e491c169df7473d0" }
+meng.ui = { git = "https://github.com/meng-engine/meng", rev = "319396b49264f429a2c64c9ec203a5660c8d0bb7" }
+meng.input = { git = "https://github.com/meng-engine/meng", rev = "319396b49264f429a2c64c9ec203a5660c8d0bb7" }
+meng.audio.device = { git = "https://github.com/meng-engine/meng", rev = "319396b49264f429a2c64c9ec203a5660c8d0bb7" }
+mrender.raster = { git = "https://github.com/meng-engine/mrender", rev = "5f215988ec1d154039e839f9f827d9695df27da9" }
+mlibs.rhi = { git = "https://github.com/meng-engine/mlibs", rev = "c2c1cb45ef8c40e201b21603bba858907fcc660a" }
+mcpplibs.cmdline = "0.6.0"
+mcpplibs.os      = "0.4.14"
+
+[build-dependencies]
+omui.build = { git = "https://github.com/meng-engine/omui", rev = "e5e385d956013f4adc657d10e491c169df7473d0", host-module = true }
+
+[dev-dependencies]
+mlibs.text.harfbuzz = { git = "https://github.com/meng-engine/mlibs", rev = "c2c1cb45ef8c40e201b21603bba858907fcc660a" }  # the shaper its tests draw text with (mlibs.text's slot)
+mcpplibs.mtest = "0.11.6"
+omui.host.headless = { git = "https://github.com/meng-engine/omui", rev = "e5e385d956013f4adc657d10e491c169df7473d0" }

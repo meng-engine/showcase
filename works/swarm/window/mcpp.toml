@@ -1,0 +1,52 @@
+# Swarm on screen (the release plan's RC2.13): the arena as a display list (`swarm::picture`, a function of the
+# state) and a window that shows it, played with keys and the pointer or a gamepad; every frame's input recorded,
+# so the window's game and the headless game are the same bits. One package: the picture has no consumer but this
+# host (D-99).
+[package]
+namespace   = "showcase.swarm"
+name        = "window"
+version     = "0.1.0"
+description = "Swarm in a window (the arena drawn, played with keys, the pointer or a gamepad; its recording the headless game) and swarm-play, the game over lines"
+license     = "Apache-2.0"
+repo        = "https://github.com/meng-engine/showcase"
+
+[package.metadata.openmui]
+maturity = "experimental"  # release plan §2.1: stable, preview or experimental (lint maturity)
+separate = "platform: Swarm's window program, native only"
+
+[targets.showcase-swarm-window]
+kind = "lib"
+
+[targets.swarm]
+kind = "bin"
+main = "src/entry/main.cpp"
+
+# swarm-play: the game over lines (a JSON request a line, the records of its answer) for an agent, a playtest or CI;
+# beside the window because both are the native systems' only (D-99).
+[targets.swarm-play]
+kind = "bin"
+main = "src/entry/play.cpp"
+
+[build]
+sources  = ["src/*.cppm", "src/*.cpp"]
+cxxflags = ["-ffp-contract=off", "-fno-fast-math"]
+
+[dependencies]
+mlibs.text.fonts = { git = "https://github.com/meng-engine/mlibs", rev = "c2c1cb45ef8c40e201b21603bba858907fcc660a" }  # every script it shows carried with it (D-214)
+showcase.swarm.headless = { path = "../headless" }
+meng.runtime = { git = "https://github.com/meng-engine/meng", rev = "319396b49264f429a2c64c9ec203a5660c8d0bb7", features = ["lines"] }  # swarm-play's
+omui.sdk = { git = "https://github.com/meng-engine/omui", rev = "e5e385d956013f4adc657d10e491c169df7473d0" }
+meng.ui = { git = "https://github.com/meng-engine/meng", rev = "319396b49264f429a2c64c9ec203a5660c8d0bb7" }
+meng.input = { git = "https://github.com/meng-engine/meng", rev = "319396b49264f429a2c64c9ec203a5660c8d0bb7" }
+mrender.raster = { git = "https://github.com/meng-engine/mrender", rev = "5f215988ec1d154039e839f9f827d9695df27da9" }
+mrender.vector = { git = "https://github.com/meng-engine/mrender", rev = "5f215988ec1d154039e839f9f827d9695df27da9" }
+mlibs.geom = { git = "https://github.com/meng-engine/mlibs", rev = "c2c1cb45ef8c40e201b21603bba858907fcc660a" }
+mcpplibs.cmdline = "0.6.0"
+mcpplibs.os      = "0.4.14"
+
+[dev-dependencies]
+mlibs.text.harfbuzz = { git = "https://github.com/meng-engine/mlibs", rev = "c2c1cb45ef8c40e201b21603bba858907fcc660a" }  # the shaper its tests draw text with (mlibs.text's slot)
+mcpplibs.mtest = "0.11.6"
+mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "c2c1cb45ef8c40e201b21603bba858907fcc660a" }
+mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "c2c1cb45ef8c40e201b21603bba858907fcc660a" }
+omui.host.headless = { git = "https://github.com/meng-engine/omui", rev = "e5e385d956013f4adc657d10e491c169df7473d0" }
