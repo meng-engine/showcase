@@ -41,23 +41,23 @@ sources  = ["src/*.cppm", "src/*.cpp"]
 cxxflags = ["-ffp-contract=off", "-fno-fast-math"]
 
 [dependencies]
-mlibs.text.fonts = { git = "https://github.com/meng-engine/mlibs", rev = "0433e07942620d68d9b214a51577725ea76a798d" }  # every script it shows carried with it (D-214)
+mlibs.text.fonts = { git = "https://github.com/meng-engine/mlibs", rev = "4b8b08a29287d721593454affc4a50c509df74eb" }  # every script it shows carried with it (D-214)
 mcpplibs.cmdline = "0.6.0"
-mrender.text = { git = "https://github.com/meng-engine/mrender", rev = "d4cd0feda3f0e414e8ccee3308a9d337f58c3e41" }
-sunrisepeak.hanim.core = { git = "https://github.com/Sunrisepeak/hanim", rev = "80278e186a46b9dbe298a538ffb25739e2b17a91" }
-omui.sdk = { git = "https://github.com/meng-engine/omui", rev = "fa34c3106845cc5beac6b75649986dd956c2ba03" }
-"gongfu.data" = { git = "https://github.com/meng-engine/gongfu", rev = "53508e21d9bb1aa673488b62f8cf42c4b0979690" }
-"gongfu.present2d" = { git = "https://github.com/meng-engine/gongfu", rev = "53508e21d9bb1aa673488b62f8cf42c4b0979690" }
-gongfu = { git = "https://github.com/meng-engine/gongfu", rev = "53508e21d9bb1aa673488b62f8cf42c4b0979690" }  # the core, its training mode and its computer opponent
-mlibs.image = { git = "https://github.com/meng-engine/mlibs", rev = "0433e07942620d68d9b214a51577725ea76a798d" }
-mrender.raster = { git = "https://github.com/meng-engine/mrender", rev = "d4cd0feda3f0e414e8ccee3308a9d337f58c3e41" }
-meng.audio = { git = "https://github.com/meng-engine/meng", rev = "ef0966ce2ff7a8174cc3d6de27f5cd2947349e99" }
-"meng.audio.device" = { git = "https://github.com/meng-engine/meng", rev = "ef0966ce2ff7a8174cc3d6de27f5cd2947349e99" }
+mrender.text = { git = "https://github.com/meng-engine/mrender", rev = "2097eabccb1e747d9432685074154e83e9d4cba0" }
+sunrisepeak.hanim.core = { git = "https://github.com/Sunrisepeak/hanim", rev = "b0ecf57289e2c412e4cb9b254f4a6abe28db0bae" }
+omui.sdk = { git = "https://github.com/meng-engine/omui", rev = "f640be0f09c456fa073d3116e255d7f398c7675f" }
+"gongfu.data" = { git = "https://github.com/meng-engine/gongfu", rev = "bd772acf5101c1b4d22a0c531919ef0dc18dd1cc" }
+"gongfu.present2d" = { git = "https://github.com/meng-engine/gongfu", rev = "bd772acf5101c1b4d22a0c531919ef0dc18dd1cc" }
+gongfu = { git = "https://github.com/meng-engine/gongfu", rev = "bd772acf5101c1b4d22a0c531919ef0dc18dd1cc" }  # the core, its training mode and its computer opponent
+mlibs.image = { git = "https://github.com/meng-engine/mlibs", rev = "4b8b08a29287d721593454affc4a50c509df74eb" }
+mrender.raster = { git = "https://github.com/meng-engine/mrender", rev = "2097eabccb1e747d9432685074154e83e9d4cba0" }
+meng.audio = { git = "https://github.com/meng-engine/meng", rev = "b608b9c6cf57f55de0c39be1ff8e067482318634" }
+"meng.audio.device" = { git = "https://github.com/meng-engine/meng", rev = "b608b9c6cf57f55de0c39be1ff8e067482318634" }
 
 [build-dependencies]
-omui.build = { git = "https://github.com/meng-engine/omui", rev = "fa34c3106845cc5beac6b75649986dd956c2ba03", host-module = true }
+omui.build = { git = "https://github.com/meng-engine/omui", rev = "f640be0f09c456fa073d3116e255d7f398c7675f", host-module = true }
 openlifa.openmui = { git = "https://github.com/openlifa/openmui", rev = "a4b5610164b8ed3843d895b567d5e9e19ab74374" }  # its registry/: what the contracts are generated against
-gongfu.rules = { git = "https://github.com/meng-engine/gongfu", rev = "53508e21d9bb1aa673488b62f8cf42c4b0979690", host-module = true }
+gongfu.rules = { git = "https://github.com/meng-engine/gongfu", rev = "bd772acf5101c1b4d22a0c531919ef0dc18dd1cc", host-module = true }
 
 # The files of tests/match/ are one program, run a file at a time: one link of the closure for all of them.
 [test]
@@ -65,8 +65,8 @@ programs = "directory"
 
 [dev-dependencies]
 mcpplibs.mtest = "0.11.6"
-mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "0433e07942620d68d9b214a51577725ea76a798d" }
-meng.runtime = { git = "https://github.com/meng-engine/meng", rev = "ef0966ce2ff7a8174cc3d6de27f5cd2947349e99", features = ["net"] }  # tests/match/net_test.cpp: the match on rollback netcode
+mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "4b8b08a29287d721593454affc4a50c509df74eb" }
+meng.runtime = { git = "https://github.com/meng-engine/meng", rev = "b608b9c6cf57f55de0c39be1ff8e067482318634", features = ["net"] }  # tests/match/net_test.cpp: the match on rollback netcode
 
 
 # The declared data kinds this package owns (mlibs.xdef registry, D-209): each kind and its major

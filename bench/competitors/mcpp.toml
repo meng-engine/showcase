@@ -36,15 +36,15 @@ main = "src/markdown.cpp"
 
 [dependencies]
 mcpplibs.cmdline = "0.6.0"
-"sunrisepeak.hanim.core" = { git = "https://github.com/Sunrisepeak/hanim", rev = "80278e186a46b9dbe298a538ffb25739e2b17a91" }
-sunrisepeak.hanim = { git = "https://github.com/Sunrisepeak/hanim", rev = "80278e186a46b9dbe298a538ffb25739e2b17a91", features = ["render-vector"] }
-mrender.vector = { git = "https://github.com/meng-engine/mrender", rev = "d4cd0feda3f0e414e8ccee3308a9d337f58c3e41" }
-mrender.raster = { git = "https://github.com/meng-engine/mrender", rev = "d4cd0feda3f0e414e8ccee3308a9d337f58c3e41" }
-mlibs.geom = { git = "https://github.com/meng-engine/mlibs", rev = "0433e07942620d68d9b214a51577725ea76a798d" }
-mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "0433e07942620d68d9b214a51577725ea76a798d" }
-mlibs.math = { git = "https://github.com/meng-engine/mlibs", rev = "0433e07942620d68d9b214a51577725ea76a798d" }
-mlibs.image = { git = "https://github.com/meng-engine/mlibs", rev = "0433e07942620d68d9b214a51577725ea76a798d" }
-mlibs.markdown = { git = "https://github.com/meng-engine/mlibs", rev = "0433e07942620d68d9b214a51577725ea76a798d" }
+"sunrisepeak.hanim.core" = { git = "https://github.com/Sunrisepeak/hanim", rev = "b0ecf57289e2c412e4cb9b254f4a6abe28db0bae" }
+sunrisepeak.hanim = { git = "https://github.com/Sunrisepeak/hanim", rev = "b0ecf57289e2c412e4cb9b254f4a6abe28db0bae", features = ["render-vector"] }
+mrender.vector = { git = "https://github.com/meng-engine/mrender", rev = "2097eabccb1e747d9432685074154e83e9d4cba0" }
+mrender.raster = { git = "https://github.com/meng-engine/mrender", rev = "2097eabccb1e747d9432685074154e83e9d4cba0" }
+mlibs.geom = { git = "https://github.com/meng-engine/mlibs", rev = "4b8b08a29287d721593454affc4a50c509df74eb" }
+mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "4b8b08a29287d721593454affc4a50c509df74eb" }
+mlibs.math = { git = "https://github.com/meng-engine/mlibs", rev = "4b8b08a29287d721593454affc4a50c509df74eb" }
+mlibs.image = { git = "https://github.com/meng-engine/mlibs", rev = "4b8b08a29287d721593454affc4a50c509df74eb" }
+mlibs.markdown = { git = "https://github.com/meng-engine/mlibs", rev = "4b8b08a29287d721593454affc4a50c509df74eb" }
 
 # The Web's programs read their input (the markdown corpus) from node's file system.
 [target.'cfg(os = "emscripten")'.build]
