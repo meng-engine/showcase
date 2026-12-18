@@ -34,10 +34,10 @@ cxxflags = ["-ffp-contract=off", "-fno-fast-math"]
 [dependencies]
 mlibs.text.fonts = { git = "https://github.com/meng-engine/mlibs", rev = "dd800fbf4c9d9ed8a5dcb4b58359e03c866e28e7" }  # every script it shows carried with it (D-214)
 showcase.swarm.headless = { path = "../headless" }
-meng.runtime = { git = "https://github.com/meng-engine/meng", rev = "19516222c51c2a10df0a8749941fdc747393ab71", features = ["lines"] }  # swarm-play's
-omui.sdk = { git = "https://github.com/meng-engine/omui", rev = "52e253689cb468395f79cec82594a9a1cb7b1ffd" }
-meng.ui = { git = "https://github.com/meng-engine/meng", rev = "19516222c51c2a10df0a8749941fdc747393ab71" }
-meng.input = { git = "https://github.com/meng-engine/meng", rev = "19516222c51c2a10df0a8749941fdc747393ab71" }
+meng.runtime = { git = "https://github.com/meng-engine/meng", rev = "914660c6cca69a5e5a956428d56bbb8b372c0d9c", features = ["lines"] }  # swarm-play's
+omui.sdk = { git = "https://github.com/meng-engine/omui", rev = "4167190e234414cdec89c7ec41561da4105c96a2" }
+meng.ui = { git = "https://github.com/meng-engine/meng", rev = "914660c6cca69a5e5a956428d56bbb8b372c0d9c" }
+meng.input = { git = "https://github.com/meng-engine/meng", rev = "914660c6cca69a5e5a956428d56bbb8b372c0d9c" }
 mrender.raster = { git = "https://github.com/meng-engine/mrender", rev = "ce98fe6bf23e13926e29440c5d75631c526346cd" }
 mrender.vector = { git = "https://github.com/meng-engine/mrender", rev = "ce98fe6bf23e13926e29440c5d75631c526346cd" }
 mlibs.geom = { git = "https://github.com/meng-engine/mlibs", rev = "dd800fbf4c9d9ed8a5dcb4b58359e03c866e28e7" }
@@ -49,4 +49,4 @@ mlibs.text.harfbuzz = { git = "https://github.com/meng-engine/mlibs", rev = "dd8
 mcpplibs.mtest = "0.11.6"
 mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "dd800fbf4c9d9ed8a5dcb4b58359e03c866e28e7" }
 mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "dd800fbf4c9d9ed8a5dcb4b58359e03c866e28e7" }
-omui.host.headless = { git = "https://github.com/meng-engine/omui", rev = "52e253689cb468395f79cec82594a9a1cb7b1ffd" }
+omui.host.headless = { git = "https://github.com/meng-engine/omui", rev = "4167190e234414cdec89c7ec41561da4105c96a2" }

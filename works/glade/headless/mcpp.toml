@@ -29,12 +29,12 @@ sources  = ["src/*/*.cppm", "src/*/*.cpp", "src/sim/generated/*.cppm"]
 cxxflags = ["-ffp-contract=off", "-fno-fast-math", "-O2"]  # stepped many times a test, as the kernels it steps are
 
 [dependencies]
-meng.dynamics = { git = "https://github.com/meng-engine/meng", rev = "19516222c51c2a10df0a8749941fdc747393ab71", features = ["rigid3-scene"] }
-meng.matter = { git = "https://github.com/meng-engine/meng", rev = "19516222c51c2a10df0a8749941fdc747393ab71" }
-meng.field = { git = "https://github.com/meng-engine/meng", rev = "19516222c51c2a10df0a8749941fdc747393ab71" }
-meng.particles = { git = "https://github.com/meng-engine/meng", rev = "19516222c51c2a10df0a8749941fdc747393ab71" }
-meng.runtime = { git = "https://github.com/meng-engine/meng", rev = "19516222c51c2a10df0a8749941fdc747393ab71" }
-meng.input = { git = "https://github.com/meng-engine/meng", rev = "19516222c51c2a10df0a8749941fdc747393ab71" }
+meng.dynamics = { git = "https://github.com/meng-engine/meng", rev = "914660c6cca69a5e5a956428d56bbb8b372c0d9c", features = ["rigid3-scene"] }
+meng.matter = { git = "https://github.com/meng-engine/meng", rev = "914660c6cca69a5e5a956428d56bbb8b372c0d9c" }
+meng.field = { git = "https://github.com/meng-engine/meng", rev = "914660c6cca69a5e5a956428d56bbb8b372c0d9c" }
+meng.particles = { git = "https://github.com/meng-engine/meng", rev = "914660c6cca69a5e5a956428d56bbb8b372c0d9c" }
+meng.runtime = { git = "https://github.com/meng-engine/meng", rev = "914660c6cca69a5e5a956428d56bbb8b372c0d9c" }
+meng.input = { git = "https://github.com/meng-engine/meng", rev = "914660c6cca69a5e5a956428d56bbb8b372c0d9c" }
 mlibs.simulation = { git = "https://github.com/meng-engine/mlibs", rev = "dd800fbf4c9d9ed8a5dcb4b58359e03c866e28e7" }
 mlibs.math = { git = "https://github.com/meng-engine/mlibs", rev = "dd800fbf4c9d9ed8a5dcb4b58359e03c866e28e7" }
 mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "dd800fbf4c9d9ed8a5dcb4b58359e03c866e28e7" }
