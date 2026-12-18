@@ -24,17 +24,17 @@ sources  = ["src/*.cppm", "src/*.cpp"]
 cxxflags = ["-ffp-contract=off", "-fno-fast-math"]
 
 [dependencies]
-gongfu = { git = "https://github.com/meng-engine/gongfu", rev = "9f63eb73910c84b07faea258336b6b967270c9d3" }
-"gongfu.data" = { git = "https://github.com/meng-engine/gongfu", rev = "9f63eb73910c84b07faea258336b6b967270c9d3" }
-meng.runtime = { git = "https://github.com/meng-engine/meng", rev = "319396b49264f429a2c64c9ec203a5660c8d0bb7" }
-meng.input = { git = "https://github.com/meng-engine/meng", rev = "319396b49264f429a2c64c9ec203a5660c8d0bb7" }
-mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "c2c1cb45ef8c40e201b21603bba858907fcc660a" }
+gongfu = { git = "https://github.com/meng-engine/gongfu", rev = "3436120b9c43d92f4db55f96fb8e9232352b28c3" }
+"gongfu.data" = { git = "https://github.com/meng-engine/gongfu", rev = "3436120b9c43d92f4db55f96fb8e9232352b28c3" }
+meng.runtime = { git = "https://github.com/meng-engine/meng", rev = "c62bae45b7532d197fe464b2d0ac90a659cb5556" }
+meng.input = { git = "https://github.com/meng-engine/meng", rev = "c62bae45b7532d197fe464b2d0ac90a659cb5556" }
+mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "6a7ea13e34882a6718c02ef640ceaac50bbb0750" }
 
 [build-dependencies]
-gongfu.rules = { git = "https://github.com/meng-engine/gongfu", rev = "9f63eb73910c84b07faea258336b6b967270c9d3", host-module = true }
+gongfu.rules = { git = "https://github.com/meng-engine/gongfu", rev = "3436120b9c43d92f4db55f96fb8e9232352b28c3", host-module = true }
 
 [dev-dependencies]
 mcpplibs.mtest  = "0.11.6"
-mlibs.agent = { git = "https://github.com/meng-engine/mlibs", rev = "c2c1cb45ef8c40e201b21603bba858907fcc660a" }
-"mlibs.agent.cts" = { git = "https://github.com/meng-engine/mlibs", rev = "c2c1cb45ef8c40e201b21603bba858907fcc660a" }
-mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "c2c1cb45ef8c40e201b21603bba858907fcc660a" }
+mlibs.agent = { git = "https://github.com/meng-engine/mlibs", rev = "6a7ea13e34882a6718c02ef640ceaac50bbb0750" }
+"mlibs.agent.cts" = { git = "https://github.com/meng-engine/mlibs", rev = "6a7ea13e34882a6718c02ef640ceaac50bbb0750" }
+mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "6a7ea13e34882a6718c02ef640ceaac50bbb0750" }
