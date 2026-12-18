@@ -28,19 +28,19 @@ cxxflags = ["-ffp-contract=off", "-fno-fast-math"]
 [dependencies]
 mlibs.text.fonts = { git = "https://github.com/meng-engine/mlibs", rev = "dd800fbf4c9d9ed8a5dcb4b58359e03c866e28e7" }  # every script it shows carried with it (D-214)
 showcase.quay = { path = ".." }
-omui.sdk = { git = "https://github.com/meng-engine/omui", rev = "4167190e234414cdec89c7ec41561da4105c96a2" }
-meng.ui = { git = "https://github.com/meng-engine/meng", rev = "914660c6cca69a5e5a956428d56bbb8b372c0d9c" }
-meng.input = { git = "https://github.com/meng-engine/meng", rev = "914660c6cca69a5e5a956428d56bbb8b372c0d9c" }
-meng.audio.device = { git = "https://github.com/meng-engine/meng", rev = "914660c6cca69a5e5a956428d56bbb8b372c0d9c" }
+omui.sdk = { git = "https://github.com/meng-engine/omui", rev = "535faacd45b3f03a0159a89d6e660517ec2d2d42" }
+meng.ui = { git = "https://github.com/meng-engine/meng", rev = "b5a620434b2ba630354aacf484b72ffd3fca64e5" }
+meng.input = { git = "https://github.com/meng-engine/meng", rev = "b5a620434b2ba630354aacf484b72ffd3fca64e5" }
+meng.audio.device = { git = "https://github.com/meng-engine/meng", rev = "b5a620434b2ba630354aacf484b72ffd3fca64e5" }
 mrender.raster = { git = "https://github.com/meng-engine/mrender", rev = "ce98fe6bf23e13926e29440c5d75631c526346cd" }
 mlibs.rhi = { git = "https://github.com/meng-engine/mlibs", rev = "dd800fbf4c9d9ed8a5dcb4b58359e03c866e28e7" }
 mcpplibs.cmdline = "0.6.0"
 mcpplibs.os      = "0.4.14"
 
 [build-dependencies]
-omui.build = { git = "https://github.com/meng-engine/omui", rev = "4167190e234414cdec89c7ec41561da4105c96a2", host-module = true }
+omui.build = { git = "https://github.com/meng-engine/omui", rev = "535faacd45b3f03a0159a89d6e660517ec2d2d42", host-module = true }
 
 [dev-dependencies]
 mlibs.text.harfbuzz = { git = "https://github.com/meng-engine/mlibs", rev = "dd800fbf4c9d9ed8a5dcb4b58359e03c866e28e7" }  # the shaper its tests draw text with (mlibs.text's slot)
 mcpplibs.mtest = "0.11.6"
-omui.host.headless = { git = "https://github.com/meng-engine/omui", rev = "4167190e234414cdec89c7ec41561da4105c96a2" }
+omui.host.headless = { git = "https://github.com/meng-engine/omui", rev = "535faacd45b3f03a0159a89d6e660517ec2d2d42" }
