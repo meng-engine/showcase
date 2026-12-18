@@ -34,12 +34,12 @@ cxxflags = ["-ffp-contract=off", "-fno-fast-math"]
 [dependencies]
 mlibs.text.fonts = { git = "https://github.com/meng-engine/mlibs", rev = "6a7ea13e34882a6718c02ef640ceaac50bbb0750" }  # every script it shows carried with it (D-214)
 showcase.kiln = { path = ".." }
-meng.runtime = { git = "https://github.com/meng-engine/meng", rev = "c62bae45b7532d197fe464b2d0ac90a659cb5556", features = ["lines"] }  # kiln-play's
+meng.runtime = { git = "https://github.com/meng-engine/meng", rev = "94abe760be56212fdb89acd4acd0ef6610f25e72", features = ["lines"] }  # kiln-play's
 mlibs.agent = { git = "https://github.com/meng-engine/mlibs", rev = "6a7ea13e34882a6718c02ef640ceaac50bbb0750" }
-omui.sdk = { git = "https://github.com/meng-engine/omui", rev = "0371a099f9aefb51e1e1c05c9f349ebab54cf7aa" }
-meng.ui = { git = "https://github.com/meng-engine/meng", rev = "c62bae45b7532d197fe464b2d0ac90a659cb5556" }
-meng.input = { git = "https://github.com/meng-engine/meng", rev = "c62bae45b7532d197fe464b2d0ac90a659cb5556" }
-meng.audio.device = { git = "https://github.com/meng-engine/meng", rev = "c62bae45b7532d197fe464b2d0ac90a659cb5556" }
+omui.sdk = { git = "https://github.com/meng-engine/omui", rev = "7d46385d6984c34a44b0930a027684f5af6eaa02" }
+meng.ui = { git = "https://github.com/meng-engine/meng", rev = "94abe760be56212fdb89acd4acd0ef6610f25e72" }
+meng.input = { git = "https://github.com/meng-engine/meng", rev = "94abe760be56212fdb89acd4acd0ef6610f25e72" }
+meng.audio.device = { git = "https://github.com/meng-engine/meng", rev = "94abe760be56212fdb89acd4acd0ef6610f25e72" }
 mrender.raster = { git = "https://github.com/meng-engine/mrender", rev = "04e2f7b1860aece5aed472843a4f0484efd0fb06" }
 mrender.vector = { git = "https://github.com/meng-engine/mrender", rev = "04e2f7b1860aece5aed472843a4f0484efd0fb06" }
 mcpplibs.cmdline = "0.6.0"
@@ -48,5 +48,5 @@ mcpplibs.os      = "0.4.14"
 [dev-dependencies]
 mlibs.text.harfbuzz = { git = "https://github.com/meng-engine/mlibs", rev = "6a7ea13e34882a6718c02ef640ceaac50bbb0750" }  # the shaper its tests draw text with (mlibs.text's slot)
 mcpplibs.mtest = "0.11.6"
-omui.host.headless = { git = "https://github.com/meng-engine/omui", rev = "0371a099f9aefb51e1e1c05c9f349ebab54cf7aa" }
+omui.host.headless = { git = "https://github.com/meng-engine/omui", rev = "7d46385d6984c34a44b0930a027684f5af6eaa02" }
 mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "6a7ea13e34882a6718c02ef640ceaac50bbb0750" }

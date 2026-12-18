@@ -26,8 +26,8 @@ cxxflags = ["-ffp-contract=off", "-fno-fast-math"]
 [dependencies]
 gongfu = { git = "https://github.com/meng-engine/gongfu", rev = "3436120b9c43d92f4db55f96fb8e9232352b28c3" }
 "gongfu.data" = { git = "https://github.com/meng-engine/gongfu", rev = "3436120b9c43d92f4db55f96fb8e9232352b28c3" }
-meng.runtime = { git = "https://github.com/meng-engine/meng", rev = "c62bae45b7532d197fe464b2d0ac90a659cb5556" }
-meng.input = { git = "https://github.com/meng-engine/meng", rev = "c62bae45b7532d197fe464b2d0ac90a659cb5556" }
+meng.runtime = { git = "https://github.com/meng-engine/meng", rev = "94abe760be56212fdb89acd4acd0ef6610f25e72" }
+meng.input = { git = "https://github.com/meng-engine/meng", rev = "94abe760be56212fdb89acd4acd0ef6610f25e72" }
 mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "6a7ea13e34882a6718c02ef640ceaac50bbb0750" }
 
 [build-dependencies]
