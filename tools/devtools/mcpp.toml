@@ -29,10 +29,10 @@ sources = ["src/*.cppm", "src/*.cpp"]
 cxxflags = ["-O2"]  # its comparisons read and compare large pages, pictures and reports
 
 [dependencies]
-mlibs.devtools = { git = "https://github.com/meng-engine/mlibs", rev = "4b8b08a29287d721593454affc4a50c509df74eb" }  # the common commands; run, lead, gpu, repos (a path of this repository in the tree)
-omui.devtools = { git = "https://github.com/meng-engine/omui", rev = "f640be0f09c456fa073d3116e255d7f398c7675f" }  # a real page (browser, cdp) and a window's pictures (x11)
-mlibs.image = { git = "https://github.com/meng-engine/mlibs", rev = "4b8b08a29287d721593454affc4a50c509df74eb" }  # the pictures compared
-mlibs.delivery = { git = "https://github.com/meng-engine/mlibs", rev = "4b8b08a29287d721593454affc4a50c509df74eb" }  # what a static host sends: a site's bytes as stored and as sent
+mlibs.devtools = { git = "https://github.com/meng-engine/mlibs", rev = "dd800fbf4c9d9ed8a5dcb4b58359e03c866e28e7" }  # the common commands; run, lead, gpu, repos (a path of this repository in the tree)
+omui.devtools = { git = "https://github.com/meng-engine/omui", rev = "52e253689cb468395f79cec82594a9a1cb7b1ffd" }  # a real page (browser, cdp) and a window's pictures (x11)
+mlibs.image = { git = "https://github.com/meng-engine/mlibs", rev = "dd800fbf4c9d9ed8a5dcb4b58359e03c866e28e7" }  # the pictures compared
+mlibs.delivery = { git = "https://github.com/meng-engine/mlibs", rev = "dd800fbf4c9d9ed8a5dcb4b58359e03c866e28e7" }  # what a static host sends: a site's bytes as stored and as sent
 nlohmann.json    = "3.12.0"
 mcpplibs.cmdline = "0.6.0"
 mcpplibs.os      = "0.4.14"
