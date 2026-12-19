@@ -32,21 +32,21 @@ sources  = ["src/*.cppm", "src/*.cpp"]
 cxxflags = ["-ffp-contract=off", "-fno-fast-math"]
 
 [dependencies]
-mlibs.text.fonts = { git = "https://github.com/meng-engine/mlibs", rev = "8d91a5b96cd73ed794bfdadbfaa8b84ae28ec02e" }  # every script it shows carried with it (D-214)
+mlibs.text.fonts = { git = "https://github.com/meng-engine/mlibs", rev = "ac3f5c5c56bf0e3595360c262e6a805c5454caed" }  # every script it shows carried with it (D-214)
 showcase.swarm.headless = { path = "../headless" }
-meng.runtime = { git = "https://github.com/meng-engine/meng", rev = "1dbf1f24bb513609d6aba704d5bf4c35fdd13fc5", features = ["lines"] }  # swarm-play's
-omui.sdk = { git = "https://github.com/meng-engine/omui", rev = "c5e609ba95bcb551594fd2ebf260849b1d593fb0" }
-meng.ui = { git = "https://github.com/meng-engine/meng", rev = "1dbf1f24bb513609d6aba704d5bf4c35fdd13fc5" }
-meng.input = { git = "https://github.com/meng-engine/meng", rev = "1dbf1f24bb513609d6aba704d5bf4c35fdd13fc5" }
-mrender.raster = { git = "https://github.com/meng-engine/mrender", rev = "ff8cf6fc95efae011c9ba3aa7186430cca90b9cd" }
-mrender.vector = { git = "https://github.com/meng-engine/mrender", rev = "ff8cf6fc95efae011c9ba3aa7186430cca90b9cd" }
-mlibs.geom = { git = "https://github.com/meng-engine/mlibs", rev = "8d91a5b96cd73ed794bfdadbfaa8b84ae28ec02e" }
+meng.runtime = { git = "https://github.com/meng-engine/meng", rev = "59faf0ff9c89fb46133e2c2db9648030a4af5fc4", features = ["lines"] }  # swarm-play's
+omui.sdk = { git = "https://github.com/meng-engine/omui", rev = "4df5731a45a08085c0093764218165fb2f2555c7" }
+meng.ui = { git = "https://github.com/meng-engine/meng", rev = "59faf0ff9c89fb46133e2c2db9648030a4af5fc4" }
+meng.input = { git = "https://github.com/meng-engine/meng", rev = "59faf0ff9c89fb46133e2c2db9648030a4af5fc4" }
+mrender.raster = { git = "https://github.com/meng-engine/mrender", rev = "9c6de8e6d8b9fcede41553edbe1dee574290e087" }
+mrender.vector = { git = "https://github.com/meng-engine/mrender", rev = "9c6de8e6d8b9fcede41553edbe1dee574290e087" }
+mlibs.geom = { git = "https://github.com/meng-engine/mlibs", rev = "ac3f5c5c56bf0e3595360c262e6a805c5454caed" }
 mcpplibs.cmdline = "0.7.0"
 mcpplibs.os      = "0.4.14"
 
 [dev-dependencies]
-mlibs.text.harfbuzz = { git = "https://github.com/meng-engine/mlibs", rev = "8d91a5b96cd73ed794bfdadbfaa8b84ae28ec02e" }  # the shaper its tests draw text with (mlibs.text's slot)
+mlibs.text.harfbuzz = { git = "https://github.com/meng-engine/mlibs", rev = "ac3f5c5c56bf0e3595360c262e6a805c5454caed" }  # the shaper its tests draw text with (mlibs.text's slot)
 mcpplibs.mtest = "0.11.6"
-mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "8d91a5b96cd73ed794bfdadbfaa8b84ae28ec02e" }
-mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "8d91a5b96cd73ed794bfdadbfaa8b84ae28ec02e" }
-omui.host.headless = { git = "https://github.com/meng-engine/omui", rev = "c5e609ba95bcb551594fd2ebf260849b1d593fb0" }
+mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "ac3f5c5c56bf0e3595360c262e6a805c5454caed" }
+mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "ac3f5c5c56bf0e3595360c262e6a805c5454caed" }
+omui.host.headless = { git = "https://github.com/meng-engine/omui", rev = "4df5731a45a08085c0093764218165fb2f2555c7" }
