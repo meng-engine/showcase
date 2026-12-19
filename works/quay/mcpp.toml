@@ -1,0 +1,62 @@
+# Quay, the game on its own (D-162): a watchkeeper at a harbour at night, wardens that hear and see, the beacon to
+# light before the tide, with no window.
+#   src/sim       the simulation: deterministic, its state a value (a copy is a branch), rewound and replayed bit
+#                 for bit; wardens on meng.nav, bodies on meng.dynamics (rigid3), sound events as the world's.
+#   src/headless  the simulation as meng.runtime plays it: stepped without omui, sought back and branched ahead,
+#                 played by an agent as a person plays.
+#   src/picture   the harbour at night from the watchkeeper's eye, drawn from the state by mrender (the mesh pass and
+#                 particles on a device), the wardens skinned (hanim.skeleton); it reads the state, changes nothing.
+#   src/sound     the world's events as sounds in a place, at the watchkeeper's ears, through the containers' steel;
+#                 its sounds (sounds/*.sound.xdef.ts) carried in the program (build.mcpp).
+# Each keeps its module (import showcase.quay.sim; …). Everything here builds for the Web; the window is
+# showcase/quay/window, quay-play (the signature shot on this machine's device) showcase/quay/play (D-99).
+[package]
+namespace   = "showcase"
+name        = "quay"
+version     = "0.1.0"
+description = "Quay on its own: the deterministic simulation (a watchkeeper, wardens that hear and see, the beacon before the tide), the game an agent plays, its picture and its sound"
+license     = "Apache-2.0"
+platforms   = ["linux", "macos", "windows", "emscripten"]
+repo        = "https://github.com/meng-engine/showcase"
+
+[package.metadata.openmui]
+maturity = "preview"  # release plan §2.1: stable, preview or experimental (lint maturity)
+profile = "game"  # its profile (D-207): what omui doctor holds it to
+separate = "product: the quay showcase"
+
+[targets.showcase-quay]
+kind = "lib"
+
+[build]
+sources  = ["src/*/*.cppm", "src/*/*.cpp"]
+cxxflags = ["-ffp-contract=off", "-fno-fast-math"]
+
+[dependencies]
+meng.input = { git = "https://github.com/meng-engine/meng", rev = "b800c27b779835303c5124e5e411242c4f055d23" }
+meng.nav = { git = "https://github.com/meng-engine/meng", rev = "b800c27b779835303c5124e5e411242c4f055d23" }
+meng.runtime = { git = "https://github.com/meng-engine/meng", rev = "b800c27b779835303c5124e5e411242c4f055d23" }
+meng.dynamics = { git = "https://github.com/meng-engine/meng", rev = "b800c27b779835303c5124e5e411242c4f055d23", features = ["rigid3"] }
+meng.audio = { git = "https://github.com/meng-engine/meng", rev = "b800c27b779835303c5124e5e411242c4f055d23" }
+mrender.mesh = { git = "https://github.com/meng-engine/mrender", rev = "4d5de349c916ea6f025c2a2f6a866b721f49b642" }
+"mrender.mesh.gpu" = { git = "https://github.com/meng-engine/mrender", rev = "4d5de349c916ea6f025c2a2f6a866b721f49b642" }
+mrender.particle = { git = "https://github.com/meng-engine/mrender", rev = "4d5de349c916ea6f025c2a2f6a866b721f49b642" }
+"mrender.particle.gpu" = { git = "https://github.com/meng-engine/mrender", rev = "4d5de349c916ea6f025c2a2f6a866b721f49b642" }
+mrender.scene = { git = "https://github.com/meng-engine/mrender", rev = "4d5de349c916ea6f025c2a2f6a866b721f49b642" }
+sunrisepeak.hanim.skeleton = { git = "https://github.com/Sunrisepeak/hanim", rev = "20072b62b5e49cf850073fa5acc7b69f24380efc" }
+mlibs.rhi = { git = "https://github.com/meng-engine/mlibs", rev = "54c330639b509c410c7c89708954d8bab3998031" }
+mlibs.simulation = { git = "https://github.com/meng-engine/mlibs", rev = "54c330639b509c410c7c89708954d8bab3998031" }
+mlibs.geom = { git = "https://github.com/meng-engine/mlibs", rev = "54c330639b509c410c7c89708954d8bab3998031" }
+mlibs.math = { git = "https://github.com/meng-engine/mlibs", rev = "54c330639b509c410c7c89708954d8bab3998031" }
+mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "54c330639b509c410c7c89708954d8bab3998031" }
+
+[build-dependencies]
+omui.build = { git = "https://github.com/meng-engine/omui", rev = "d5a5cc4c4b88779759d6dc2a302539c4701ab9b0", host-module = true }
+
+[dev-dependencies]
+mcpplibs.mtest   = "0.11.6"
+mcpplibs.os      = "0.4.14"
+mlibs.agent = { git = "https://github.com/meng-engine/mlibs", rev = "54c330639b509c410c7c89708954d8bab3998031" }
+mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "54c330639b509c410c7c89708954d8bab3998031" }
+mlibs.image = { git = "https://github.com/meng-engine/mlibs", rev = "54c330639b509c410c7c89708954d8bab3998031" }
+meng.playtest = { git = "https://github.com/meng-engine/meng", rev = "b800c27b779835303c5124e5e411242c4f055d23" }
+mrender.rhi.webgpu = { git = "https://github.com/meng-engine/mrender", rev = "4d5de349c916ea6f025c2a2f6a866b721f49b642" }

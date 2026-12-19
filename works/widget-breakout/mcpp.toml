@@ -1,0 +1,73 @@
+# 《组件打砖块：闹鬼的设置》 (S4, D-50; mgame S4 design §8): the Settings panel
+# is haunted, and every control works — a breakout whose bricks are real
+# openmui components (switches that rewire the room, sliders that charge and
+# fire, a core to shut down), placed by openmui's layout and read into the
+# simulation; a run of five rooms, chains banked as sparks that pay for
+# rewinds, contraptions between rooms whose scripts you can open; an agent
+# plays it through the field's actions, and the inspector shows the rest.
+[package]
+namespace   = "showcase"
+name        = "widget_breakout"
+version     = "0.1.0"
+description = "A breakout over a haunted Settings panel of real openmui components: circuits, capacitors, a core; rewindable for sparks, played by a person or an agent"
+license     = "Apache-2.0"
+
+[package.metadata.openmui]
+maturity = "preview"  # release plan §2.1: stable, preview or experimental (lint maturity)
+separate = "product: the widget breakout showcase"
+kind      = "showcase"
+contracts = ["contract/*.contract.xdef.ts"]
+profile = "app"  # its profile (D-207): what omui doctor holds it to (the game itself is headless/'s)
+id = "org.openmui.widget-breakout"
+title = "Widget breakout"
+
+[targets.showcase-widget-breakout]
+kind = "lib"
+
+[targets.widget-breakout]
+kind = "bin"
+main = "src/main.cpp"
+
+# The agent as playtester (Part 2 G): the game played headless at a person's tier, a report.
+[targets.widget-breakout-playtest]
+kind = "bin"
+main = "src/playtest_main.cpp"
+
+[build]
+sources  = ["src/*.cppm", "src/*.cpp"]
+# Its pictures are pinned on every platform: no fused multiply-adds (arm64 would fuse them).
+cxxflags = ["-ffp-contract=off", "-fno-fast-math"]
+
+[dependencies]
+mlibs.text.fonts = { git = "https://github.com/meng-engine/mlibs", rev = "54c330639b509c410c7c89708954d8bab3998031" }  # every script it shows carried with it (D-214)
+mcpplibs.cmdline = "0.7.0"
+mrender.text = { git = "https://github.com/meng-engine/mrender", rev = "4d5de349c916ea6f025c2a2f6a866b721f49b642" }
+mlibs.math = { git = "https://github.com/meng-engine/mlibs", rev = "54c330639b509c410c7c89708954d8bab3998031" }
+mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "54c330639b509c410c7c89708954d8bab3998031" }
+omui.sdk = { git = "https://github.com/meng-engine/omui", rev = "d5a5cc4c4b88779759d6dc2a302539c4701ab9b0" }
+# The game itself, as it runs with no interface (meng.runtime): the window shows that same game (D-162).
+showcase.widget_breakout.headless = { path = "headless" }
+meng.input = { git = "https://github.com/meng-engine/meng", rev = "b800c27b779835303c5124e5e411242c4f055d23" }
+meng.ui = { git = "https://github.com/meng-engine/meng", rev = "b800c27b779835303c5124e5e411242c4f055d23" }
+omui.theme = { git = "https://github.com/meng-engine/omui", rev = "d5a5cc4c4b88779759d6dc2a302539c4701ab9b0" }
+omui.ui.canvas = { git = "https://github.com/meng-engine/omui", rev = "d5a5cc4c4b88779759d6dc2a302539c4701ab9b0" }
+meng.audio = { git = "https://github.com/meng-engine/meng", rev = "b800c27b779835303c5124e5e411242c4f055d23" }
+omui.abi = { git = "https://github.com/meng-engine/omui", rev = "d5a5cc4c4b88779759d6dc2a302539c4701ab9b0" }
+omui.lang = { git = "https://github.com/meng-engine/omui", rev = "d5a5cc4c4b88779759d6dc2a302539c4701ab9b0" }
+"omui.lang.js" = { git = "https://github.com/meng-engine/omui", rev = "d5a5cc4c4b88779759d6dc2a302539c4701ab9b0" }
+"meng.audio.device" = { git = "https://github.com/meng-engine/meng", rev = "b800c27b779835303c5124e5e411242c4f055d23" }
+
+[build-dependencies]
+omui.build = { git = "https://github.com/meng-engine/omui", rev = "d5a5cc4c4b88779759d6dc2a302539c4701ab9b0", host-module = true }
+openlifa.openmui = { git = "https://github.com/openlifa/openmui", rev = "82f9cd43d036af508b327128764f2138f9b84418" }  # its registry/: what the contracts are generated against
+
+[test]
+programs = "directory"  # tests/game/: one program (not named for the game: its executable has that name), each file run and filtered as before
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
+
+# The declared data kinds this package owns (mlibs.xdef registry, D-209): each kind and its major
+# version, and the define module a data module imports each from (none: only tools write it).
+[package.metadata.openmui.xdef]
+kinds = { record = 1 }
