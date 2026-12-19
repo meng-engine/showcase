@@ -25,54 +25,54 @@ sources = ["src/*.cppm", "src/*.cpp"]
 [dependencies]
 # The measuring is mtest's (bench::laps): the scenes' loop is its, in the library and in its tests.
 mcpplibs.mtest = "0.11.6"
-mrender.text = { git = "https://github.com/meng-engine/mrender", rev = "2f7617a56f7dc745ff6999f4baf783e078a8be5e" }
-mrender.scene = { git = "https://github.com/meng-engine/mrender", rev = "2f7617a56f7dc745ff6999f4baf783e078a8be5e" }
-"mrender.mesh" = { git = "https://github.com/meng-engine/mrender", rev = "2f7617a56f7dc745ff6999f4baf783e078a8be5e" }
-"mrender.mesh.gpu" = { git = "https://github.com/meng-engine/mrender", rev = "2f7617a56f7dc745ff6999f4baf783e078a8be5e" }
-mlibs.simulation = { git = "https://github.com/meng-engine/mlibs", rev = "bbb42e6ab1746c3650a674d0f58d8b348780d4f5" }
-mlibs.dynamics = { git = "https://github.com/meng-engine/mlibs", rev = "bbb42e6ab1746c3650a674d0f58d8b348780d4f5" }
-meng.dynamics = { git = "https://github.com/meng-engine/meng", rev = "db0872582a8a50e7255d244d1e51726a0a5c15c7", features = ["rigid", "rigid3"] }
+mrender.text = { git = "https://github.com/meng-engine/mrender", rev = "62b61bc9fa90a1f4fb5e561a05691416df23d582" }
+mrender.scene = { git = "https://github.com/meng-engine/mrender", rev = "62b61bc9fa90a1f4fb5e561a05691416df23d582" }
+"mrender.mesh" = { git = "https://github.com/meng-engine/mrender", rev = "62b61bc9fa90a1f4fb5e561a05691416df23d582" }
+"mrender.mesh.gpu" = { git = "https://github.com/meng-engine/mrender", rev = "62b61bc9fa90a1f4fb5e561a05691416df23d582" }
+mlibs.simulation = { git = "https://github.com/meng-engine/mlibs", rev = "e579070cdd9f3c289b85b018b9888b0b07ce1c97" }
+mlibs.dynamics = { git = "https://github.com/meng-engine/mlibs", rev = "e579070cdd9f3c289b85b018b9888b0b07ce1c97" }
+meng.dynamics = { git = "https://github.com/meng-engine/meng", rev = "4aa0a747c63b4cfaa92b5bcd320cd3d5613595ed", features = ["rigid", "rigid3"] }
 # Navigation beside Detour called directly (simulation/nav-crowd-64), on the scenes of its conformance package.
-meng.nav = { git = "https://github.com/meng-engine/meng", rev = "db0872582a8a50e7255d244d1e51726a0a5c15c7" }
-"meng.nav.cts" = { git = "https://github.com/meng-engine/meng", rev = "db0872582a8a50e7255d244d1e51726a0a5c15c7" }
+meng.nav = { git = "https://github.com/meng-engine/meng", rev = "4aa0a747c63b4cfaa92b5bcd320cd3d5613595ed" }
+"meng.nav.cts" = { git = "https://github.com/meng-engine/meng", rev = "4aa0a747c63b4cfaa92b5bcd320cd3d5613595ed" }
 # Skeletal animation (motion/skeleton-*): ACL's playback beside the raw channels, and a crowd's whole step.
-"sunrisepeak.hanim.skeleton" = { git = "https://github.com/Sunrisepeak/hanim", rev = "52cb87e55cfa02cb7f366bca380709708551a3c3" }
-"sunrisepeak.hanim.skeleton.cts" = { git = "https://github.com/Sunrisepeak/hanim", rev = "52cb87e55cfa02cb7f366bca380709708551a3c3" }
+"sunrisepeak.hanim.skeleton" = { git = "https://github.com/Sunrisepeak/hanim", rev = "1505e557e7946c758a21854db6ae3239cb8a6251" }
+"sunrisepeak.hanim.skeleton.cts" = { git = "https://github.com/Sunrisepeak/hanim", rev = "1505e557e7946c758a21854db6ae3239cb8a6251" }
 # With the lattice as a carrier of matter (simulation/matter-lattice-*), and a field of it as an agent's subject
 # with its record of causes (simulation/matter-256-causes; the feature implies `matter` and `agent`); and the
 # whole 2D world, its bodies made of the lattice's cells (simulation/world-128x64-frame; the feature `rigid`).
-meng.cellular = { git = "https://github.com/meng-engine/meng", rev = "db0872582a8a50e7255d244d1e51726a0a5c15c7", features = ["matter-agent", "rigid"] }
-meng.matter = { git = "https://github.com/meng-engine/meng", rev = "db0872582a8a50e7255d244d1e51726a0a5c15c7" }
+meng.cellular = { git = "https://github.com/meng-engine/meng", rev = "4aa0a747c63b4cfaa92b5bcd320cd3d5613595ed", features = ["matter-agent", "rigid"] }
+meng.matter = { git = "https://github.com/meng-engine/meng", rev = "4aa0a747c63b4cfaa92b5bcd320cd3d5613595ed" }
 # With matter's look as a shade on the lattice's presenter (simulation/matter-256-shade).
-"meng.cellular.present" = { git = "https://github.com/meng-engine/meng", rev = "db0872582a8a50e7255d244d1e51726a0a5c15c7" }
-"sunrisepeak.hanim.core" = { git = "https://github.com/Sunrisepeak/hanim", rev = "52cb87e55cfa02cb7f366bca380709708551a3c3" }
-sunrisepeak.hanim = { git = "https://github.com/Sunrisepeak/hanim", rev = "52cb87e55cfa02cb7f366bca380709708551a3c3", features = ["render-vector"] }
-omui.sdk = { git = "https://github.com/meng-engine/omui", rev = "892164224081d028f24a2eb5e04071ea179d00dc" }
-mlibs.text.harfbuzz = { git = "https://github.com/meng-engine/mlibs", rev = "bbb42e6ab1746c3650a674d0f58d8b348780d4f5" }  # the shaper its scenes' fonts are read with
-omui.view = { git = "https://github.com/meng-engine/omui", rev = "892164224081d028f24a2eb5e04071ea179d00dc", features = ["hanim"] }
+"meng.cellular.present" = { git = "https://github.com/meng-engine/meng", rev = "4aa0a747c63b4cfaa92b5bcd320cd3d5613595ed" }
+"sunrisepeak.hanim.core" = { git = "https://github.com/Sunrisepeak/hanim", rev = "1505e557e7946c758a21854db6ae3239cb8a6251" }
+sunrisepeak.hanim = { git = "https://github.com/Sunrisepeak/hanim", rev = "1505e557e7946c758a21854db6ae3239cb8a6251", features = ["render-vector"] }
+omui.sdk = { git = "https://github.com/meng-engine/omui", rev = "281ddafc95d1353dbcd29f045187f3b0200c7215" }
+mlibs.text.harfbuzz = { git = "https://github.com/meng-engine/mlibs", rev = "e579070cdd9f3c289b85b018b9888b0b07ce1c97" }  # the shaper its scenes' fonts are read with
+omui.view = { git = "https://github.com/meng-engine/omui", rev = "281ddafc95d1353dbcd29f045187f3b0200c7215", features = ["hanim"] }
 # The mirror assistive technology reads (core/list-scroll/reading).
-omui.accessibility = { git = "https://github.com/meng-engine/omui", rev = "892164224081d028f24a2eb5e04071ea179d00dc" }
-mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "bbb42e6ab1746c3650a674d0f58d8b348780d4f5" }
+omui.accessibility = { git = "https://github.com/meng-engine/omui", rev = "281ddafc95d1353dbcd29f045187f3b0200c7215" }
+mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "e579070cdd9f3c289b85b018b9888b0b07ce1c97" }
 # The host's parallel-for a cellular step takes (simulation/matter-1024-*).
-mlibs.memory = { git = "https://github.com/meng-engine/mlibs", rev = "bbb42e6ab1746c3650a674d0f58d8b348780d4f5" }
-mlibs.markdown = { git = "https://github.com/meng-engine/mlibs", rev = "bbb42e6ab1746c3650a674d0f58d8b348780d4f5" }
-meng.audio = { git = "https://github.com/meng-engine/meng", rev = "db0872582a8a50e7255d244d1e51726a0a5c15c7" }
-"sunrisepeak.hanim.timeline" = { git = "https://github.com/Sunrisepeak/hanim", rev = "52cb87e55cfa02cb7f366bca380709708551a3c3" }
-"meng.audio.timeline" = { git = "https://github.com/meng-engine/meng", rev = "db0872582a8a50e7255d244d1e51726a0a5c15c7" }
-omui.ui.canvas = { git = "https://github.com/meng-engine/omui", rev = "892164224081d028f24a2eb5e04071ea179d00dc" }
-omui.gallery.markdown_wall = { git = "https://github.com/meng-engine/omui", rev = "892164224081d028f24a2eb5e04071ea179d00dc" }
-omui.gallery.style_gallery = { git = "https://github.com/meng-engine/omui", rev = "892164224081d028f24a2eb5e04071ea179d00dc" }
+mlibs.memory = { git = "https://github.com/meng-engine/mlibs", rev = "e579070cdd9f3c289b85b018b9888b0b07ce1c97" }
+mlibs.markdown = { git = "https://github.com/meng-engine/mlibs", rev = "e579070cdd9f3c289b85b018b9888b0b07ce1c97" }
+meng.audio = { git = "https://github.com/meng-engine/meng", rev = "4aa0a747c63b4cfaa92b5bcd320cd3d5613595ed" }
+"sunrisepeak.hanim.timeline" = { git = "https://github.com/Sunrisepeak/hanim", rev = "1505e557e7946c758a21854db6ae3239cb8a6251" }
+"meng.audio.timeline" = { git = "https://github.com/meng-engine/meng", rev = "4aa0a747c63b4cfaa92b5bcd320cd3d5613595ed" }
+omui.ui.canvas = { git = "https://github.com/meng-engine/omui", rev = "281ddafc95d1353dbcd29f045187f3b0200c7215" }
+omui.gallery.markdown_wall = { git = "https://github.com/meng-engine/omui", rev = "281ddafc95d1353dbcd29f045187f3b0200c7215" }
+omui.gallery.style_gallery = { git = "https://github.com/meng-engine/omui", rev = "281ddafc95d1353dbcd29f045187f3b0200c7215" }
 showcase.fighting = { path = "../works/fighting" }
 showcase.widget_breakout.headless = { path = "../works/widget-breakout/headless" }  # its simulation (src/sim)
 # A frame of the FPS slice on a device (game/quay-frame-1080p-gpu, D-187).
 showcase.quay = { path = "../works/quay" }  # its picture
 # A chunked world branched and stepped (world/chunked-*).
-meng.world = { git = "https://github.com/meng-engine/meng", rev = "db0872582a8a50e7255d244d1e51726a0a5c15c7" }
-"gongfu" = { git = "https://github.com/meng-engine/gongfu", rev = "0a86960c9184b01dbfd6f3fa2625920ebe1cc3c3" }
-"gongfu.present2d" = { git = "https://github.com/meng-engine/gongfu", rev = "0a86960c9184b01dbfd6f3fa2625920ebe1cc3c3" }
-omui.theme = { git = "https://github.com/meng-engine/omui", rev = "892164224081d028f24a2eb5e04071ea179d00dc" }  # with its packs
-mlibs.rhi = { git = "https://github.com/meng-engine/mlibs", rev = "bbb42e6ab1746c3650a674d0f58d8b348780d4f5" }
-mrender.rhi.sdl = { git = "https://github.com/meng-engine/mrender", rev = "2f7617a56f7dc745ff6999f4baf783e078a8be5e" }
+meng.world = { git = "https://github.com/meng-engine/meng", rev = "4aa0a747c63b4cfaa92b5bcd320cd3d5613595ed" }
+"gongfu" = { git = "https://github.com/meng-engine/gongfu", rev = "d7708837f6f5798b470efb04ccb2f898b5b33e7a" }
+"gongfu.present2d" = { git = "https://github.com/meng-engine/gongfu", rev = "d7708837f6f5798b470efb04ccb2f898b5b33e7a" }
+omui.theme = { git = "https://github.com/meng-engine/omui", rev = "281ddafc95d1353dbcd29f045187f3b0200c7215" }  # with its packs
+mlibs.rhi = { git = "https://github.com/meng-engine/mlibs", rev = "e579070cdd9f3c289b85b018b9888b0b07ce1c97" }
+mrender.rhi.sdl = { git = "https://github.com/meng-engine/mrender", rev = "62b61bc9fa90a1f4fb5e561a05691416df23d582" }
 mcpplibs.os           = "0.4.14"
 
 
