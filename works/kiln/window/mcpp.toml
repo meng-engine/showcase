@@ -32,21 +32,21 @@ sources  = ["src/*.cppm", "src/*.cpp"]
 cxxflags = ["-ffp-contract=off", "-fno-fast-math"]
 
 [dependencies]
-mlibs.text.fonts = { git = "https://github.com/meng-engine/mlibs", rev = "ac3f5c5c56bf0e3595360c262e6a805c5454caed" }  # every script it shows carried with it (D-214)
+mlibs.text.fonts = { git = "https://github.com/meng-engine/mlibs", rev = "54c330639b509c410c7c89708954d8bab3998031" }  # every script it shows carried with it (D-214)
 showcase.kiln = { path = ".." }
-meng.runtime = { git = "https://github.com/meng-engine/meng", rev = "59faf0ff9c89fb46133e2c2db9648030a4af5fc4", features = ["lines"] }  # kiln-play's
-mlibs.agent = { git = "https://github.com/meng-engine/mlibs", rev = "ac3f5c5c56bf0e3595360c262e6a805c5454caed" }
-omui.sdk = { git = "https://github.com/meng-engine/omui", rev = "4df5731a45a08085c0093764218165fb2f2555c7" }
-meng.ui = { git = "https://github.com/meng-engine/meng", rev = "59faf0ff9c89fb46133e2c2db9648030a4af5fc4" }
-meng.input = { git = "https://github.com/meng-engine/meng", rev = "59faf0ff9c89fb46133e2c2db9648030a4af5fc4" }
-meng.audio.device = { git = "https://github.com/meng-engine/meng", rev = "59faf0ff9c89fb46133e2c2db9648030a4af5fc4" }
-mrender.raster = { git = "https://github.com/meng-engine/mrender", rev = "9c6de8e6d8b9fcede41553edbe1dee574290e087" }
-mrender.vector = { git = "https://github.com/meng-engine/mrender", rev = "9c6de8e6d8b9fcede41553edbe1dee574290e087" }
+meng.runtime = { git = "https://github.com/meng-engine/meng", rev = "b800c27b779835303c5124e5e411242c4f055d23", features = ["lines"] }  # kiln-play's
+mlibs.agent = { git = "https://github.com/meng-engine/mlibs", rev = "54c330639b509c410c7c89708954d8bab3998031" }
+omui.sdk = { git = "https://github.com/meng-engine/omui", rev = "d5a5cc4c4b88779759d6dc2a302539c4701ab9b0" }
+meng.ui = { git = "https://github.com/meng-engine/meng", rev = "b800c27b779835303c5124e5e411242c4f055d23" }
+meng.input = { git = "https://github.com/meng-engine/meng", rev = "b800c27b779835303c5124e5e411242c4f055d23" }
+meng.audio.device = { git = "https://github.com/meng-engine/meng", rev = "b800c27b779835303c5124e5e411242c4f055d23" }
+mrender.raster = { git = "https://github.com/meng-engine/mrender", rev = "4d5de349c916ea6f025c2a2f6a866b721f49b642" }
+mrender.vector = { git = "https://github.com/meng-engine/mrender", rev = "4d5de349c916ea6f025c2a2f6a866b721f49b642" }
 mcpplibs.cmdline = "0.7.0"
 mcpplibs.os      = "0.4.14"
 
 [dev-dependencies]
-mlibs.text.harfbuzz = { git = "https://github.com/meng-engine/mlibs", rev = "ac3f5c5c56bf0e3595360c262e6a805c5454caed" }  # the shaper its tests draw text with (mlibs.text's slot)
+mlibs.text.harfbuzz = { git = "https://github.com/meng-engine/mlibs", rev = "54c330639b509c410c7c89708954d8bab3998031" }  # the shaper its tests draw text with (mlibs.text's slot)
 mcpplibs.mtest = "0.11.6"
-omui.host.headless = { git = "https://github.com/meng-engine/omui", rev = "4df5731a45a08085c0093764218165fb2f2555c7" }
-mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "ac3f5c5c56bf0e3595360c262e6a805c5454caed" }
+omui.host.headless = { git = "https://github.com/meng-engine/omui", rev = "d5a5cc4c4b88779759d6dc2a302539c4701ab9b0" }
+mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "54c330639b509c410c7c89708954d8bab3998031" }
