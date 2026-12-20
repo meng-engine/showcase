@@ -1,0 +1,36 @@
+# showcase.bench.formula — our side of the formula animation beside Manim's (py/formula.py): hanim and mrender
+# playing x² + 1 → x³ + 1 morphed by structure, frame after frame on one CPU thread. A package of its own: it sets
+# formulas (mlibs.text's math through HarfBuzz, Latin Modern Math), which the Web's competitor programs do not take.
+#
+#   showcase-devtools bench competitors      runs it beside Manim
+[package]
+namespace   = "showcase.bench"
+name        = "formula"
+version     = "0.1.0"
+description = "hanim's side of the formula animation compared with Manim's: a formula morphed by structure, drawn frame by frame on the CPU"
+license     = "Apache-2.0"
+platforms   = ["linux", "macos", "windows"]
+
+[package.metadata.openmui]
+maturity = "stable"  # release plan §2.1: stable, preview or experimental (lint maturity)
+separate = "product: a competitor benchmark whose dependencies (formulas, HarfBuzz, a math font) the Web's benchmarks do not take"
+kind = "tool"
+
+[targets.omui-bench-formula]
+kind = "bin"
+main = "src/formula.cpp"
+
+[build]
+cxxflags = ["-ffp-contract=off", "-fno-fast-math"]
+
+[dependencies]
+mcpplibs.cmdline = "0.7.0"
+sunrisepeak.hanim = { git = "https://github.com/Sunrisepeak/hanim", rev = "e456c27f61fd2cfa4beee35a8d931e9d62a1360c" }
+"sunrisepeak.hanim.math" = { git = "https://github.com/Sunrisepeak/hanim", rev = "e456c27f61fd2cfa4beee35a8d931e9d62a1360c" }
+"sunrisepeak.hanim.visual" = { git = "https://github.com/Sunrisepeak/hanim", rev = "e456c27f61fd2cfa4beee35a8d931e9d62a1360c" }  # hanim.render.vector
+mrender.vector = { git = "https://github.com/meng-engine/mrender", rev = "ba5c42ba403bccd51a00187d577ea4f9ac9fbd8a" }
+mrender.raster = { git = "https://github.com/meng-engine/mrender", rev = "ba5c42ba403bccd51a00187d577ea4f9ac9fbd8a" }
+mlibs.geom = { git = "https://github.com/meng-engine/mlibs", rev = "b04cc1eb376351ae71844d1c42dc1cdc530b721d" }
+mlibs.text = { git = "https://github.com/meng-engine/mlibs", rev = "b04cc1eb376351ae71844d1c42dc1cdc530b721d", features = ["math"] }
+"mlibs.text.harfbuzz" = { git = "https://github.com/meng-engine/mlibs", rev = "b04cc1eb376351ae71844d1c42dc1cdc530b721d" }
+"mlibs.text.fonts.math" = { git = "https://github.com/meng-engine/mlibs", rev = "b04cc1eb376351ae71844d1c42dc1cdc530b721d" }

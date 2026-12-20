@@ -6,6 +6,7 @@ members = [
     "bench",
     "bench/competitors",
     "bench/competitors/apps",
+    "bench/competitors/formula",
     "works/fighting",
     "works/fighting/headless",
     "works/promo-video",
