@@ -30,7 +30,7 @@ cxxflags = ["-O2"]  # its comparisons read and compare large pages, pictures and
 
 [dependencies]
 mlibs.devtools = { git = "https://github.com/meng-engine/mlibs", rev = "47aec0375c380a79a8c3aba69bd2e8a10c7dabea" }  # the common commands; run, lead, gpu, repos (a path of this repository in the tree)
-omui.devtools = { git = "https://github.com/meng-engine/omui", rev = "ba69afc628bc71ccb1c7b19449bd9c4e99c05271" }  # a real page (browser, cdp) and a window's pictures (x11)
+omui.devtools = { git = "https://github.com/meng-engine/omui", rev = "eb0fd2770e42439f848e5434c6a56b7c58f7db30" }  # a real page (browser, cdp) and a window's pictures (x11)
 mlibs.image = { git = "https://github.com/meng-engine/mlibs", rev = "47aec0375c380a79a8c3aba69bd2e8a10c7dabea" }  # the pictures compared
 mlibs.delivery = { git = "https://github.com/meng-engine/mlibs", rev = "47aec0375c380a79a8c3aba69bd2e8a10c7dabea" }  # what a static host sends: a site's bytes as stored and as sent
 nlohmann.json    = "3.12.0"

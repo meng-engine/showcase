@@ -27,9 +27,9 @@ sources  = ["src/*/*.cppm", "src/*/*.cpp"]
 cxxflags = ["-ffp-contract=off", "-fno-fast-math"]
 
 [dependencies]
-meng.runtime = { git = "https://github.com/meng-engine/meng", rev = "4f9cac4874f3fa70df36040cd9400ad6adab3cc9" }
-meng.input = { git = "https://github.com/meng-engine/meng", rev = "4f9cac4874f3fa70df36040cd9400ad6adab3cc9" }
-meng.world = { git = "https://github.com/meng-engine/meng", rev = "4f9cac4874f3fa70df36040cd9400ad6adab3cc9" }
+meng.runtime = { git = "https://github.com/meng-engine/meng", rev = "fb27dea00aa707370a5b8d1c084edec5e471e477" }
+meng.input = { git = "https://github.com/meng-engine/meng", rev = "fb27dea00aa707370a5b8d1c084edec5e471e477" }
+meng.world = { git = "https://github.com/meng-engine/meng", rev = "fb27dea00aa707370a5b8d1c084edec5e471e477" }
 mlibs.dynamics = { git = "https://github.com/meng-engine/mlibs", rev = "47aec0375c380a79a8c3aba69bd2e8a10c7dabea" }
 mlibs.simulation = { git = "https://github.com/meng-engine/mlibs", rev = "47aec0375c380a79a8c3aba69bd2e8a10c7dabea" }
 mlibs.math = { git = "https://github.com/meng-engine/mlibs", rev = "47aec0375c380a79a8c3aba69bd2e8a10c7dabea" }
@@ -37,5 +37,5 @@ mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "47aec0375c3
 
 [dev-dependencies]
 mcpplibs.mtest = "0.11.6"
-meng.agent = { git = "https://github.com/meng-engine/magent", rev = "1b09f44ad8fd2eef8afdce82ed58c25f33e35519" }
+meng.agent = { git = "https://github.com/meng-engine/magent", rev = "4f356f0b5e57009aee98d4cd7ab316cc6996d8fc" }
 mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "47aec0375c380a79a8c3aba69bd2e8a10c7dabea" }

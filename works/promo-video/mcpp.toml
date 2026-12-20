@@ -35,32 +35,32 @@ cxxflags = ["-ffp-contract=off", "-fno-fast-math"]
 
 [dependencies]
 mlibs.text.fonts = { git = "https://github.com/meng-engine/mlibs", rev = "47aec0375c380a79a8c3aba69bd2e8a10c7dabea" }  # every script it shows carried with it (D-214)
-mrender.text = { git = "https://github.com/meng-engine/mrender", rev = "267e2ff1e84530a9ba7a81d193f6d7c4bee8a612" }
+mrender.text = { git = "https://github.com/meng-engine/mrender", rev = "e13e172273b9f155f8517966de8b88de87a216d6" }
 mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "47aec0375c380a79a8c3aba69bd2e8a10c7dabea" }
-omui.sdk = { git = "https://github.com/meng-engine/omui", rev = "ba69afc628bc71ccb1c7b19449bd9c4e99c05271" }
+omui.sdk = { git = "https://github.com/meng-engine/omui", rev = "eb0fd2770e42439f848e5434c6a56b7c58f7db30" }
 mlibs.text.harfbuzz = { git = "https://github.com/meng-engine/mlibs", rev = "47aec0375c380a79a8c3aba69bd2e8a10c7dabea" }  # the shaper its shots' fonts are read with
-omui.theme = { git = "https://github.com/meng-engine/omui", rev = "ba69afc628bc71ccb1c7b19449bd9c4e99c05271" }
-sunrisepeak.hanim = { git = "https://github.com/Sunrisepeak/hanim", rev = "e93e80de8c7fc216131a809f4204fdf2f49e01d6", default-features = false, features = ["timeline"] }
-meng.video = { git = "https://github.com/meng-engine/meng", rev = "4f9cac4874f3fa70df36040cd9400ad6adab3cc9" }
-"meng.video.webm" = { git = "https://github.com/meng-engine/meng", rev = "4f9cac4874f3fa70df36040cd9400ad6adab3cc9" }
-meng.audio = { git = "https://github.com/meng-engine/meng", rev = "4f9cac4874f3fa70df36040cd9400ad6adab3cc9" }
-omui.ui.canvas = { git = "https://github.com/meng-engine/omui", rev = "ba69afc628bc71ccb1c7b19449bd9c4e99c05271" }
-omui.ui.timeline = { git = "https://github.com/meng-engine/omui", rev = "ba69afc628bc71ccb1c7b19449bd9c4e99c05271" }
-omui.abi = { git = "https://github.com/meng-engine/omui", rev = "ba69afc628bc71ccb1c7b19449bd9c4e99c05271" }
-omui.lang = { git = "https://github.com/meng-engine/omui", rev = "ba69afc628bc71ccb1c7b19449bd9c4e99c05271" }
-"omui.lang.js" = { git = "https://github.com/meng-engine/omui", rev = "ba69afc628bc71ccb1c7b19449bd9c4e99c05271" }
-"omui.lang.ts" = { git = "https://github.com/meng-engine/omui", rev = "ba69afc628bc71ccb1c7b19449bd9c4e99c05271" }  # --dir: an edited data module evaluated
+omui.theme = { git = "https://github.com/meng-engine/omui", rev = "eb0fd2770e42439f848e5434c6a56b7c58f7db30" }
+sunrisepeak.hanim = { git = "https://github.com/Sunrisepeak/hanim", rev = "67fe9e62c7c7bef62a5405168848ea4bb0bb773b", default-features = false, features = ["timeline"] }
+meng.video = { git = "https://github.com/meng-engine/meng", rev = "fb27dea00aa707370a5b8d1c084edec5e471e477" }
+"meng.video.webm" = { git = "https://github.com/meng-engine/meng", rev = "fb27dea00aa707370a5b8d1c084edec5e471e477" }
+meng.audio = { git = "https://github.com/meng-engine/meng", rev = "fb27dea00aa707370a5b8d1c084edec5e471e477" }
+omui.ui.canvas = { git = "https://github.com/meng-engine/omui", rev = "eb0fd2770e42439f848e5434c6a56b7c58f7db30" }
+omui.ui.timeline = { git = "https://github.com/meng-engine/omui", rev = "eb0fd2770e42439f848e5434c6a56b7c58f7db30" }
+omui.abi = { git = "https://github.com/meng-engine/omui", rev = "eb0fd2770e42439f848e5434c6a56b7c58f7db30" }
+omui.lang = { git = "https://github.com/meng-engine/omui", rev = "eb0fd2770e42439f848e5434c6a56b7c58f7db30" }
+"omui.lang.js" = { git = "https://github.com/meng-engine/omui", rev = "eb0fd2770e42439f848e5434c6a56b7c58f7db30" }
+"omui.lang.ts" = { git = "https://github.com/meng-engine/omui", rev = "eb0fd2770e42439f848e5434c6a56b7c58f7db30" }  # --dir: an edited data module evaluated
 mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "47aec0375c380a79a8c3aba69bd2e8a10c7dabea" }
 mlibs.xdef = { git = "https://github.com/meng-engine/mlibs", rev = "47aec0375c380a79a8c3aba69bd2e8a10c7dabea" }  # a snapshot's format checked first (D-209)
-omui.gallery.markdown_wall = { git = "https://github.com/meng-engine/omui", rev = "ba69afc628bc71ccb1c7b19449bd9c4e99c05271" }
-omui.gallery.style_gallery = { git = "https://github.com/meng-engine/omui", rev = "ba69afc628bc71ccb1c7b19449bd9c4e99c05271" }
+omui.gallery.markdown_wall = { git = "https://github.com/meng-engine/omui", rev = "eb0fd2770e42439f848e5434c6a56b7c58f7db30" }
+omui.gallery.style_gallery = { git = "https://github.com/meng-engine/omui", rev = "eb0fd2770e42439f848e5434c6a56b7c58f7db30" }
 showcase.widget_breakout = { path = "../widget-breakout" }
 "showcase.widget_breakout.headless" = { path = "../widget-breakout/headless" }  # its simulation (src/sim)
 mcpplibs.cmdline                    = "0.7.0"
 mcpplibs.os                         = "0.4.14"
 
 [build-dependencies]
-omui.build = { git = "https://github.com/meng-engine/omui", rev = "ba69afc628bc71ccb1c7b19449bd9c4e99c05271", host-module = true }
+omui.build = { git = "https://github.com/meng-engine/omui", rev = "eb0fd2770e42439f848e5434c6a56b7c58f7db30", host-module = true }
 
 [dev-dependencies]
 mcpplibs.mtest = "0.11.6"

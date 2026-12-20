@@ -24,17 +24,17 @@ sources  = ["src/*.cppm", "src/*.cpp"]
 cxxflags = ["-ffp-contract=off", "-fno-fast-math"]
 
 [dependencies]
-gongfu = { git = "https://github.com/meng-engine/gongfu", rev = "4fe22ab7b1d9dbac3b9689876e80879e273f24d2" }
-"gongfu.data" = { git = "https://github.com/meng-engine/gongfu", rev = "4fe22ab7b1d9dbac3b9689876e80879e273f24d2" }
-meng.runtime = { git = "https://github.com/meng-engine/meng", rev = "4f9cac4874f3fa70df36040cd9400ad6adab3cc9" }
-meng.input = { git = "https://github.com/meng-engine/meng", rev = "4f9cac4874f3fa70df36040cd9400ad6adab3cc9" }
+gongfu = { git = "https://github.com/meng-engine/gongfu", rev = "2bc89ba01b4546842bd0f46a2d62ea19cb01ae34" }
+"gongfu.data" = { git = "https://github.com/meng-engine/gongfu", rev = "2bc89ba01b4546842bd0f46a2d62ea19cb01ae34" }
+meng.runtime = { git = "https://github.com/meng-engine/meng", rev = "fb27dea00aa707370a5b8d1c084edec5e471e477" }
+meng.input = { git = "https://github.com/meng-engine/meng", rev = "fb27dea00aa707370a5b8d1c084edec5e471e477" }
 mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "47aec0375c380a79a8c3aba69bd2e8a10c7dabea" }
 
 [build-dependencies]
-gongfu.rules = { git = "https://github.com/meng-engine/gongfu", rev = "4fe22ab7b1d9dbac3b9689876e80879e273f24d2", host-module = true }
+gongfu.rules = { git = "https://github.com/meng-engine/gongfu", rev = "2bc89ba01b4546842bd0f46a2d62ea19cb01ae34", host-module = true }
 
 [dev-dependencies]
 mcpplibs.mtest  = "0.11.6"
-meng.agent = { git = "https://github.com/meng-engine/magent", rev = "1b09f44ad8fd2eef8afdce82ed58c25f33e35519" }
-"meng.agent.cts" = { git = "https://github.com/meng-engine/magent", rev = "1b09f44ad8fd2eef8afdce82ed58c25f33e35519" }
+meng.agent = { git = "https://github.com/meng-engine/magent", rev = "4f356f0b5e57009aee98d4cd7ab316cc6996d8fc" }
+"meng.agent.cts" = { git = "https://github.com/meng-engine/magent", rev = "4f356f0b5e57009aee98d4cd7ab316cc6996d8fc" }
 mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "47aec0375c380a79a8c3aba69bd2e8a10c7dabea" }
