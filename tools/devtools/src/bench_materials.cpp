@@ -32,7 +32,7 @@ int materials_controls(const fs::path& root) {
     // Ours: the quality lab's pictures, as its test writes them.
     const auto lab = run::program(root, "mcpp", {"test", "-p", "omui.sdk", "quality_lab_test"},
                                   {.merged = true, .variables = {{"MCPP_JOBS", std::to_string(run::share_of_machine())}}});
-    std::ofstream(out / "quality-lab.log", std::ios::binary) << (lab ? lab->out : lab.error());
+    (void)mcpplibs::os::fs::write(out / "quality-lab.log", (lab ? lab->out : lab.error()));
     if (!lab || lab->status != 0) {
         std::cerr << std::format("showcase-devtools bench materials: the quality lab failed (see {})\n", os::fs::utf8(out / "quality-lab.log"));
         return 1;
@@ -42,7 +42,7 @@ int materials_controls(const fs::path& root) {
     for (const auto& entry : fs::directory_iterator(pictures, error))
         if (entry.path().extension() == ".png" && fs::copy_file(entry.path(), out / "omui" / entry.path().filename(), fs::copy_options::overwrite_existing, error)) ++ours;
     // Theirs: the page's bundle (npm's pinned packages, esbuild), then the four states of each control.
-    const fs::path side = repos::in_tree(root, "showcase", "bench/competitors/compare/material3");
+    const fs::path side = repos::in_tree(root, "showcase", "tests/bench/competitors/compare/material3");
     if (const auto installed = run::program(root, "npm", {"install", "--silent", "--no-audit", "--no-fund"}, {.cwd = side, .merged = true}); !installed || installed->status != 0) {
         std::cerr << "showcase-devtools bench materials: npm install failed in " << os::fs::utf8(side) << '\n' << (installed ? installed->out : installed.error());
         return 1;

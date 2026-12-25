@@ -1,0 +1,46 @@
+# showcase.bench.formula — our side of the formula animation beside Manim's (py/formula.py): hanim and mrender
+# playing x² + 1 → x³ + 1 morphed by structure, frame after frame on one CPU thread. A package of its own: it sets
+# formulas (mlibs.text's math through HarfBuzz, Latin Modern Math), which the Web's competitor programs do not take.
+#
+#   showcase-devtools bench competitors      runs it beside Manim
+[package]
+namespace   = "showcase.bench"
+name        = "formula"
+version     = "0.1.0"
+description = "hanim's side of the formula animation compared with Manim's: a formula morphed by structure, drawn frame by frame on the CPU"
+license     = "Apache-2.0"
+platforms   = ["linux", "macos", "windows"]
+
+[package.metadata.openmui]
+maturity = "stable"  # release plan §2.1: stable, preview or experimental (lint maturity)
+separate = "product: a competitor benchmark whose dependencies (formulas, HarfBuzz, a math font) the Web's benchmarks do not take"
+kind = "tool"
+
+# The corpus's pictures beside MathJax's (src/corpus.cppm): the program prints and draws them, its test holds them.
+[targets.showcase-bench-formula]
+kind = "lib"
+
+[targets.omui-bench-formula]
+kind = "bin"
+main = "src/formula.cpp"
+
+[build]
+cxxflags = ["-ffp-contract=off", "-fno-fast-math"]
+
+[dependencies]
+mcpplibs.cmdline = "0.7.0"
+sunrisepeak.hanim = { git = "https://github.com/Sunrisepeak/hanim", rev = "03e974376ea0ecce2d51db7ed083dfdb05ebf524" }
+"sunrisepeak.hanim.math" = { git = "https://github.com/Sunrisepeak/hanim", rev = "03e974376ea0ecce2d51db7ed083dfdb05ebf524" }
+"sunrisepeak.hanim.visual" = { git = "https://github.com/Sunrisepeak/hanim", rev = "03e974376ea0ecce2d51db7ed083dfdb05ebf524", features = ["svg"] }  # hanim.render.vector; hanim.svg draws MathJax's pictures
+mrender = { git = "https://github.com/meng-engine/mrender", rev = "4d7c0be07042c55135a7a2af9b6f0a59587b205a" }
+mlibs.geom = { git = "https://github.com/meng-engine/mlibs", rev = "520892493aeafb232c926fd48020f79c12c6b4a3" }
+mlibs.image = { git = "https://github.com/meng-engine/mlibs", rev = "520892493aeafb232c926fd48020f79c12c6b4a3" }
+mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "520892493aeafb232c926fd48020f79c12c6b4a3" }
+mlibs.svg = { git = "https://github.com/meng-engine/mlibs", rev = "520892493aeafb232c926fd48020f79c12c6b4a3" }
+mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "520892493aeafb232c926fd48020f79c12c6b4a3" }  # JSON quoting
+mlibs.text = { git = "https://github.com/meng-engine/mlibs", rev = "520892493aeafb232c926fd48020f79c12c6b4a3", features = ["math"] }
+"mlibs.text.harfbuzz" = { git = "https://github.com/meng-engine/mlibs", rev = "520892493aeafb232c926fd48020f79c12c6b4a3" }
+"mlibs.text.fonts.math" = { git = "https://github.com/meng-engine/mlibs", rev = "520892493aeafb232c926fd48020f79c12c6b4a3" }
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.7"

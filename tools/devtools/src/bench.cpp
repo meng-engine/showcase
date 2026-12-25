@@ -42,7 +42,7 @@ std::string corpus(const fs::path& root, std::size_t size) {
 
 std::expected<int, std::string> competitors(const fs::path& root, const Options& options) {
     const fs::path work = root / "target" / "bench-competitors";
-    const fs::path here = repos::in_tree(root, "showcase", "bench/competitors");
+    const fs::path here = repos::in_tree(root, "showcase", "tests/bench/competitors");
     const std::string work_text = mcpplibs::os::fs::utf8(work);
     std::error_code error;
     fs::create_directories(work, error);
@@ -55,12 +55,17 @@ std::expected<int, std::string> competitors(const fs::path& root, const Options&
         if (!done) return std::unexpected(done.error());
         return {};
     };
-    if (auto done = step("npm", {"install", "--silent", "--no-audit", "--no-fund"}, work); !done) return std::unexpected(done.error());
+    // The formula animations alone (`--key formula-morph`, which prints the ten segments' line too) need neither node's
+    // packages, the Lottie players nor the Web's builds: only Manim and the formula's package.
+    const bool formula_only = options.rounds > 0 && options.key == "formula-morph";
     const fs::path python = work / "py" / "bin" / "python";
-    if (!fs::exists(python))
-        if (auto done = step("python3", {"-m", "venv", mcpplibs::os::fs::utf8(work / "py")}); !done) return std::unexpected(done.error());
-    if (auto done = step(mcpplibs::os::fs::utf8(work / "py" / "bin" / "pip"), {"install", "--quiet", "-r", mcpplibs::os::fs::utf8(here / "py" / "requirements.txt")}); !done)
-        return std::unexpected(done.error());
+    if (!formula_only) {
+        if (auto done = step("npm", {"install", "--silent", "--no-audit", "--no-fund"}, work); !done) return std::unexpected(done.error());
+        if (!fs::exists(python))
+            if (auto done = step("python3", {"-m", "venv", mcpplibs::os::fs::utf8(work / "py")}); !done) return std::unexpected(done.error());
+        if (auto done = step(mcpplibs::os::fs::utf8(work / "py" / "bin" / "pip"), {"install", "--quiet", "-r", mcpplibs::os::fs::utf8(here / "py" / "requirements.txt")}); !done)
+            return std::unexpected(done.error());
+    }
 
     // Manim, for the formula animation: in an environment of its own (its wheels build against the system's Cairo
     // and Pango), and it sets formulas with the system's LaTeX and dvisvgm. Where either is missing the pair is left
@@ -76,6 +81,7 @@ std::expected<int, std::string> competitors(const fs::path& root, const Options&
     // Our side, release, natively and for the Web (within the machine's share, AGENTS §5): the products as mcpp reports them.
     std::map<std::string, std::string> program;
     for (const std::vector<std::string>& target : {std::vector<std::string>{}, std::vector<std::string>{"--target", "wasm32-emscripten"}}) {
+        if (formula_only) break;
         std::vector<std::string> args{"-p", "showcase.bench.competitors", "--profile", "release"};
         args.insert(args.end(), target.begin(), target.end());
         const auto built = run::build(root, std::move(args));
@@ -88,15 +94,23 @@ std::expected<int, std::string> competitors(const fs::path& root, const Options&
     else
         for (const auto& artifact : *built)
             if (artifact.kind == "bin") program[mcpplibs::os::fs::utf8(artifact.path.filename())] = mcpplibs::os::fs::utf8(artifact.path);
-    for (const std::string_view name : {"omui-bench-motion", "omui-bench-vector", "omui-bench-markdown", "omui-bench-lottie", "omui-bench-formula", "omui-bench-motion.js", "omui-bench-markdown.js"})
-        if (!program.contains(std::string(name))) return std::unexpected(std::format("the build reported no {}", name));
+    for (const std::string_view name : {"omui-bench-motion", "omui-bench-vector", "omui-bench-markdown", "omui-bench-lottie", "omui-bench-formula", "omui-bench-machine", "omui-bench-seek",
+                                        "omui-bench-motion.js", "omui-bench-markdown.js", "omui-bench-machine.js", "omui-bench-seek.js"})
+        if (!program.contains(std::string(name)) && !(formula_only && name != "omui-bench-formula"))
+            return std::unexpected(std::format("the build reported no {}", name));
     const fs::path corpus_path = work / "markdown.corpus.md";
-    if (!(std::ofstream(corpus_path, std::ios::binary) << corpus(root))) return std::unexpected("the markdown corpus cannot be written");
+    if (!mcpplibs::os::fs::write(corpus_path, corpus(root))) return std::unexpected("the markdown corpus cannot be written");
     const std::string corpus_text = mcpplibs::os::fs::utf8(corpus_path), vector_dir = mcpplibs::os::fs::utf8(work / "vector"),
                       lottie_dir = mcpplibs::os::fs::utf8(work / "lottie"), lottie_players = mcpplibs::os::fs::utf8(here / "py" / "lottie.py"),
                       formula_dir = mcpplibs::os::fs::utf8(work / "formula"), formula_player = mcpplibs::os::fs::utf8(here / "py" / "formula.py"),
                       manim_text = mcpplibs::os::fs::utf8(manim_python),
-                      python_text = mcpplibs::os::fs::utf8(python);
+                      // The machine's WebAssembly beside its program: the size it reports.
+                      machine_wasm = formula_only ? std::string() : program["omui-bench-machine.js"].substr(0, program["omui-bench-machine.js"].size() - 3) + ".wasm",
+                      python_text = mcpplibs::os::fs::utf8(python), seek_data = mcpplibs::os::fs::utf8(work / "seek.json"), seek_reference = mcpplibs::os::fs::utf8(work / "seek.reference.json"),
+                      seek_blender = mcpplibs::os::fs::utf8(here / "py" / "seek.py");
+    // Blender, for the 3D animation sought: where it is not installed the pair is left out and said so.
+    const bool blender = static_cast<bool>(run::output(root, "blender", {"--version"}));
+    if (!blender) std::cout << "blender: not installed here: the 3D animation is compared with three.js alone\n" << std::flush;
     const auto node = run::output(root, "node", {"--version"});
     std::cout << std::format("node {}, {} threads\n", node.value_or("?"), std::thread::hardware_concurrency()) << std::flush;
 
@@ -111,6 +125,13 @@ std::expected<int, std::string> competitors(const fs::path& root, const Options&
             all &= said("motion, native: ", program["omui-bench-motion"], {});
             all &= said("motion, wasm:   ", "node", {program["omui-bench-motion.js"]});
             all &= said("motion, gsap:   ", "node", {"gsap-1000.mjs"}, work);
+            all &= said("machine, native: ", program["omui-bench-machine"], {});
+            all &= said("machine, wasm:   ", "node", {program["omui-bench-machine.js"], "--wasm", machine_wasm});
+            all &= said("machine, rive:   ", "node", {"rive-switch.mjs"}, work);
+            all &= said("seek, native:    ", program["omui-bench-seek"], {"--data", seek_data, "--reference", seek_reference});
+            all &= said("seek, wasm:      ", "node", {program["omui-bench-seek.js"]});
+            all &= said("seek, three.js:  ", "node", {"seek.mjs", "--data", seek_data, "--reference", seek_reference}, work);
+            if (blender) all &= said("seek, blender:   ", "blender", {"-b", "--python-exit-code", "1", "--python", seek_blender, "--", "--data", seek_data, "--reference", seek_reference});
         }
         // The vector scenes: written by our side, drawn by all three, compared. The Lottie animation: written by our
         // side, played by hanim, ThorVG and rlottie, frame 60 compared.
@@ -151,9 +172,25 @@ std::expected<int, std::string> competitors(const fs::path& root, const Options&
         {"lottie", "player", "lottie-200", python_text, {"-I", lottie_players, lottie_dir, "--runs", "3"}},
         {"mlibs.markdown-wasm", "", "markdown", "node", {program["omui-bench-markdown.js"], corpus_text, "--runs", "5", "--json"}},
         {"markdown-competitors", "name", "markdown", "node", {mcpplibs::os::fs::utf8(work / "markdown.mjs"), corpus_text, "--runs", "5"}},
+        // The formula animations: one key's side prints both lines (formula-morph, the ten formula-segments).
         {"hanim", "", "formula-morph", program["omui-bench-formula"], {"--out", formula_dir, "--runs", "3"}},
+        // Rive's light switch, 1000 of them: hanim's machine natively and in node beside Rive's runtime in node.
+        {"hanim-native", "", "switch-1000", program["omui-bench-machine"], {"--json"}},
+        {"hanim-wasm", "", "switch-1000", "node", {program["omui-bench-machine.js"], "--json", "--wasm", machine_wasm}},
+        {"rive", "", "switch-1000", "node", {mcpplibs::os::fs::utf8(work / "rive-switch.mjs"), "--json"}},
+        // A 3D animation sought to 2000 times: hanim first, which writes the animation the others evaluate.
+        {"hanim-native", "", "seek-64x121", program["omui-bench-seek"], {"--json", "--data", seek_data, "--reference", seek_reference}},
+        {"hanim-wasm", "", "seek-64x121", "node", {program["omui-bench-seek.js"], "--json"}},
+        {"three", "", "seek-64x121", "node", {mcpplibs::os::fs::utf8(work / "seek.mjs"), "--data", seek_data, "--reference", seek_reference}},
     };
+    if (blender)
+        sides.push_back({"blender", "", "seek-64x121", "blender", {"-b", "--python-exit-code", "1", "--python", seek_blender, "--", "--data", seek_data, "--reference", seek_reference}});
     if (manim) sides.push_back({"manim", "player", "formula-morph", manim_text, {"-I", formula_player, formula_dir, "--runs", "3"}});
+    // One comparison alone (`--key`): its sides, the other metrics as the ledger has them.
+    if (!options.key.empty()) {
+        std::erase_if(sides, [&](const Sample& side) { return side.key != options.key; });
+        if (sides.empty()) return std::unexpected(std::format("no comparison has the key `{}`", options.key));
+    }
     for (int round = 1; round <= options.rounds; ++round) {
         std::cout << std::format("round {} of {}\n", round, options.rounds) << std::flush;
         for (const auto& side : sides) {
@@ -166,8 +203,7 @@ std::expected<int, std::string> competitors(const fs::path& root, const Options&
         }
     }
     std::vector<std::string> skipped;
-    const auto judged = lead::verdicts(mcpplibs::os::fs::read(root / lead::metrics_path).value_or(""), mcpplibs::os::fs::read(samples_path).value_or(""),
-                                       mcpplibs::os::fs::read(root / lead::ledger_path).value_or(""), lead::context_here(root), skipped);
+    const auto judged = lead::verdicts_of(root, samples_path, lead::context_here(root), skipped);
     if (!judged) return std::unexpected(judged.error());
     for (const auto& id : skipped) std::cerr << std::format("{}: no paired samples\n", id);
     std::vector<std::string> records;
