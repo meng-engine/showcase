@@ -32,31 +32,31 @@ sources  = ["src/*/*.cppm", "src/*/*.cpp"]
 cxxflags = ["-ffp-contract=off", "-fno-fast-math"]
 
 [dependencies]
-meng.input = { git = "https://github.com/meng-engine/meng", rev = "b029bcf9ed105a0f5ca048dd374c2d7695864a2d" }
-meng.nav = { git = "https://github.com/meng-engine/meng", rev = "b029bcf9ed105a0f5ca048dd374c2d7695864a2d" }
-meng.runtime = { git = "https://github.com/meng-engine/meng", rev = "b029bcf9ed105a0f5ca048dd374c2d7695864a2d" }
-meng.dynamics = { git = "https://github.com/meng-engine/meng", rev = "b029bcf9ed105a0f5ca048dd374c2d7695864a2d", features = ["rigid3"] }
-meng.audio = { git = "https://github.com/meng-engine/meng", rev = "b029bcf9ed105a0f5ca048dd374c2d7695864a2d" }
-mrender.mesh = { git = "https://github.com/meng-engine/mrender", rev = "4d7c0be07042c55135a7a2af9b6f0a59587b205a" }
-"mrender.mesh.gpu" = { git = "https://github.com/meng-engine/mrender", rev = "4d7c0be07042c55135a7a2af9b6f0a59587b205a" }
-mrender.particle = { git = "https://github.com/meng-engine/mrender", rev = "4d7c0be07042c55135a7a2af9b6f0a59587b205a" }
-"mrender.particle.gpu" = { git = "https://github.com/meng-engine/mrender", rev = "4d7c0be07042c55135a7a2af9b6f0a59587b205a" }
-mrender.scene = { git = "https://github.com/meng-engine/mrender", rev = "4d7c0be07042c55135a7a2af9b6f0a59587b205a" }
-sunrisepeak.hanim.skeleton = { git = "https://github.com/Sunrisepeak/hanim", rev = "03e974376ea0ecce2d51db7ed083dfdb05ebf524" }
-mlibs.rhi = { git = "https://github.com/meng-engine/mlibs", rev = "520892493aeafb232c926fd48020f79c12c6b4a3" }
-mlibs.simulation = { git = "https://github.com/meng-engine/mlibs", rev = "520892493aeafb232c926fd48020f79c12c6b4a3" }
-mlibs.geom = { git = "https://github.com/meng-engine/mlibs", rev = "520892493aeafb232c926fd48020f79c12c6b4a3" }
-mlibs.math = { git = "https://github.com/meng-engine/mlibs", rev = "520892493aeafb232c926fd48020f79c12c6b4a3" }
-mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "520892493aeafb232c926fd48020f79c12c6b4a3" }
+meng.input = { git = "https://github.com/meng-engine/meng", rev = "64ec71b2ed61b46d7f021fbcd939fe2888c91758" }
+meng.nav = { git = "https://github.com/meng-engine/meng", rev = "64ec71b2ed61b46d7f021fbcd939fe2888c91758" }
+meng.runtime = { git = "https://github.com/meng-engine/meng", rev = "64ec71b2ed61b46d7f021fbcd939fe2888c91758" }
+meng.dynamics = { git = "https://github.com/meng-engine/meng", rev = "64ec71b2ed61b46d7f021fbcd939fe2888c91758", features = ["rigid3"] }
+meng.audio = { git = "https://github.com/meng-engine/meng", rev = "64ec71b2ed61b46d7f021fbcd939fe2888c91758" }
+mrender.mesh = { git = "https://github.com/meng-engine/mrender", rev = "74f8947e703347a2c9e1ba34d6f895ac2768b7f6" }
+"mrender.mesh.gpu" = { git = "https://github.com/meng-engine/mrender", rev = "74f8947e703347a2c9e1ba34d6f895ac2768b7f6" }
+mrender.particle = { git = "https://github.com/meng-engine/mrender", rev = "74f8947e703347a2c9e1ba34d6f895ac2768b7f6" }
+"mrender.particle.gpu" = { git = "https://github.com/meng-engine/mrender", rev = "74f8947e703347a2c9e1ba34d6f895ac2768b7f6" }
+mrender.scene = { git = "https://github.com/meng-engine/mrender", rev = "74f8947e703347a2c9e1ba34d6f895ac2768b7f6" }
+sunrisepeak.hanim.skeleton = { git = "https://github.com/Sunrisepeak/hanim", rev = "1dcccd1fcba1bf63dc41791780fcb7b8f31d24f1" }
+mlibs.rhi = { git = "https://github.com/meng-engine/mlibs", rev = "79b79ecb01088c548707099871c629c35142f268" }
+mlibs.simulation = { git = "https://github.com/meng-engine/mlibs", rev = "79b79ecb01088c548707099871c629c35142f268" }
+mlibs.geom = { git = "https://github.com/meng-engine/mlibs", rev = "79b79ecb01088c548707099871c629c35142f268" }
+mlibs.math = { git = "https://github.com/meng-engine/mlibs", rev = "79b79ecb01088c548707099871c629c35142f268" }
+mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "79b79ecb01088c548707099871c629c35142f268" }
 
 [build-dependencies]
-mlibs.build = { git = "https://github.com/meng-engine/mlibs", rev = "520892493aeafb232c926fd48020f79c12c6b4a3", host-module = true }  # its sounds and music: modules, carried as what they give
+mlibs.build = { git = "https://github.com/meng-engine/mlibs", rev = "79b79ecb01088c548707099871c629c35142f268", host-module = true }  # its sounds and music: modules, carried as what they give
 
 [dev-dependencies]
 mcpplibs.mtest   = "0.11.7"
 mcpplibs.os      = "0.4.23"
-meng.agent = { git = "https://github.com/meng-engine/magent", rev = "128bfacf1e7f2d4217e7d1846bfd10641ccb9c7e" }
-mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "520892493aeafb232c926fd48020f79c12c6b4a3" }
-mlibs.image = { git = "https://github.com/meng-engine/mlibs", rev = "520892493aeafb232c926fd48020f79c12c6b4a3" }
-meng.playtest = { git = "https://github.com/meng-engine/meng", rev = "b029bcf9ed105a0f5ca048dd374c2d7695864a2d" }
-mrender.rhi.webgpu = { git = "https://github.com/meng-engine/mrender", rev = "4d7c0be07042c55135a7a2af9b6f0a59587b205a" }
+meng.agent = { git = "https://github.com/meng-engine/magent", rev = "253b22cf29efc1bc31fe3d88cc171c83502d2eda" }
+mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "79b79ecb01088c548707099871c629c35142f268" }
+mlibs.image = { git = "https://github.com/meng-engine/mlibs", rev = "79b79ecb01088c548707099871c629c35142f268" }
+meng.playtest = { git = "https://github.com/meng-engine/meng", rev = "64ec71b2ed61b46d7f021fbcd939fe2888c91758" }
+mrender.rhi.webgpu = { git = "https://github.com/meng-engine/mrender", rev = "74f8947e703347a2c9e1ba34d6f895ac2768b7f6" }
