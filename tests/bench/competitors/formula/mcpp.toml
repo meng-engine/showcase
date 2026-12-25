@@ -29,18 +29,18 @@ cxxflags = ["-ffp-contract=off", "-fno-fast-math"]
 
 [dependencies]
 mcpplibs.cmdline = "0.7.0"
-sunrisepeak.hanim = { git = "https://github.com/Sunrisepeak/hanim", rev = "0db7ee1ce62f42474e954269b5442431fcde5f56" }
-"sunrisepeak.hanim.math" = { git = "https://github.com/Sunrisepeak/hanim", rev = "0db7ee1ce62f42474e954269b5442431fcde5f56" }
-"sunrisepeak.hanim.visual" = { git = "https://github.com/Sunrisepeak/hanim", rev = "0db7ee1ce62f42474e954269b5442431fcde5f56", features = ["svg"] }  # hanim.render.vector; hanim.svg draws MathJax's pictures
-mrender = { git = "https://github.com/meng-engine/mrender", rev = "e4a890f2bbdb263f5b6f00be122e52b0bd3554d5" }
-mlibs.geom = { git = "https://github.com/meng-engine/mlibs", rev = "3c6c4ea5a2a91853e7a11f403dd7262cf0dbd96a" }
-mlibs.image = { git = "https://github.com/meng-engine/mlibs", rev = "3c6c4ea5a2a91853e7a11f403dd7262cf0dbd96a" }
-mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "3c6c4ea5a2a91853e7a11f403dd7262cf0dbd96a" }
-mlibs.svg = { git = "https://github.com/meng-engine/mlibs", rev = "3c6c4ea5a2a91853e7a11f403dd7262cf0dbd96a" }
-mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "3c6c4ea5a2a91853e7a11f403dd7262cf0dbd96a" }  # JSON quoting
-mlibs.text = { git = "https://github.com/meng-engine/mlibs", rev = "3c6c4ea5a2a91853e7a11f403dd7262cf0dbd96a", features = ["math"] }
-"mlibs.text.harfbuzz" = { git = "https://github.com/meng-engine/mlibs", rev = "3c6c4ea5a2a91853e7a11f403dd7262cf0dbd96a" }
-"mlibs.text.fonts.math" = { git = "https://github.com/meng-engine/mlibs", rev = "3c6c4ea5a2a91853e7a11f403dd7262cf0dbd96a" }
+sunrisepeak.hanim = { git = "https://github.com/Sunrisepeak/hanim", rev = "6a51eb97fbaf4f1fe30f1c2a239b4253fc03d0e3" }
+"sunrisepeak.hanim.math" = { git = "https://github.com/Sunrisepeak/hanim", rev = "6a51eb97fbaf4f1fe30f1c2a239b4253fc03d0e3" }
+"sunrisepeak.hanim.visual" = { git = "https://github.com/Sunrisepeak/hanim", rev = "6a51eb97fbaf4f1fe30f1c2a239b4253fc03d0e3", features = ["svg"] }  # hanim.render.vector; hanim.svg draws MathJax's pictures
+mrender = { git = "https://github.com/meng-engine/mrender", rev = "651aa09c05dc3c37b70ba840313cb08b01cad189" }
+mlibs.geom = { git = "https://github.com/meng-engine/mlibs", rev = "6bf546f2a20e7556631d6d781df2edf2f42ca700" }
+mlibs.image = { git = "https://github.com/meng-engine/mlibs", rev = "6bf546f2a20e7556631d6d781df2edf2f42ca700" }
+mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "6bf546f2a20e7556631d6d781df2edf2f42ca700" }
+mlibs.svg = { git = "https://github.com/meng-engine/mlibs", rev = "6bf546f2a20e7556631d6d781df2edf2f42ca700" }
+mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "6bf546f2a20e7556631d6d781df2edf2f42ca700" }  # JSON quoting
+mlibs.text = { git = "https://github.com/meng-engine/mlibs", rev = "6bf546f2a20e7556631d6d781df2edf2f42ca700", features = ["math"] }
+"mlibs.text.harfbuzz" = { git = "https://github.com/meng-engine/mlibs", rev = "6bf546f2a20e7556631d6d781df2edf2f42ca700" }
+"mlibs.text.fonts.math" = { git = "https://github.com/meng-engine/mlibs", rev = "6bf546f2a20e7556631d6d781df2edf2f42ca700" }
 
 [dev-dependencies]
 mcpplibs.mtest = "0.11.7"

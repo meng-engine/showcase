@@ -48,21 +48,21 @@ main = "src/markdown.cpp"
 
 [dependencies]
 mcpplibs.cmdline = "0.7.0"
-sunrisepeak.hanim = { git = "https://github.com/Sunrisepeak/hanim", rev = "0db7ee1ce62f42474e954269b5442431fcde5f56", features = ["machine"] }  # the machine: Rive's light switch
+sunrisepeak.hanim = { git = "https://github.com/Sunrisepeak/hanim", rev = "6a51eb97fbaf4f1fe30f1c2a239b4253fc03d0e3", features = ["machine"] }  # the machine: Rive's light switch
 # hanim.render.vector, the bridge to mrender (modules/visual); `lottie`: a Lottie corpus beside ThorVG (--corpus)
-"sunrisepeak.hanim.visual" = { git = "https://github.com/Sunrisepeak/hanim", rev = "0db7ee1ce62f42474e954269b5442431fcde5f56", features = ["lottie"] }
-"sunrisepeak.hanim.skeleton" = { git = "https://github.com/Sunrisepeak/hanim", rev = "0db7ee1ce62f42474e954269b5442431fcde5f56" }  # the seeks beside three.js and Blender
-mlibs.lottie = { git = "https://github.com/meng-engine/mlibs", rev = "3c6c4ea5a2a91853e7a11f403dd7262cf0dbd96a" }
-mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "3c6c4ea5a2a91853e7a11f403dd7262cf0dbd96a" }
-mrender = { git = "https://github.com/meng-engine/mrender", rev = "e4a890f2bbdb263f5b6f00be122e52b0bd3554d5" }
-mlibs.geom = { git = "https://github.com/meng-engine/mlibs", rev = "3c6c4ea5a2a91853e7a11f403dd7262cf0dbd96a" }
-mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "3c6c4ea5a2a91853e7a11f403dd7262cf0dbd96a" }
-mlibs.math = { git = "https://github.com/meng-engine/mlibs", rev = "3c6c4ea5a2a91853e7a11f403dd7262cf0dbd96a" }
-mlibs.image = { git = "https://github.com/meng-engine/mlibs", rev = "3c6c4ea5a2a91853e7a11f403dd7262cf0dbd96a" }
-mlibs.markdown = { git = "https://github.com/meng-engine/mlibs", rev = "3c6c4ea5a2a91853e7a11f403dd7262cf0dbd96a" }
-mlibs.signal = { git = "https://github.com/meng-engine/mlibs", rev = "3c6c4ea5a2a91853e7a11f403dd7262cf0dbd96a" }
-meng.audio = { git = "https://github.com/meng-engine/meng", rev = "e3da5cefe0b303318f92e3aa44cb83225ba88443", default-features = false }  # read_wav
-mcpplibs.os = "0.4.23"  # omui-bench-beats: curl and gzip run, the corpus's files
+"sunrisepeak.hanim.visual" = { git = "https://github.com/Sunrisepeak/hanim", rev = "6a51eb97fbaf4f1fe30f1c2a239b4253fc03d0e3", features = ["lottie"] }
+"sunrisepeak.hanim.skeleton" = { git = "https://github.com/Sunrisepeak/hanim", rev = "6a51eb97fbaf4f1fe30f1c2a239b4253fc03d0e3" }  # the seeks beside three.js and Blender
+mlibs.lottie = { git = "https://github.com/meng-engine/mlibs", rev = "6bf546f2a20e7556631d6d781df2edf2f42ca700" }
+mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "6bf546f2a20e7556631d6d781df2edf2f42ca700" }
+mrender = { git = "https://github.com/meng-engine/mrender", rev = "651aa09c05dc3c37b70ba840313cb08b01cad189" }
+mlibs.geom = { git = "https://github.com/meng-engine/mlibs", rev = "6bf546f2a20e7556631d6d781df2edf2f42ca700" }
+mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "6bf546f2a20e7556631d6d781df2edf2f42ca700" }
+mlibs.math = { git = "https://github.com/meng-engine/mlibs", rev = "6bf546f2a20e7556631d6d781df2edf2f42ca700" }
+mlibs.image = { git = "https://github.com/meng-engine/mlibs", rev = "6bf546f2a20e7556631d6d781df2edf2f42ca700" }
+mlibs.markdown = { git = "https://github.com/meng-engine/mlibs", rev = "6bf546f2a20e7556631d6d781df2edf2f42ca700" }
+mlibs.signal = { git = "https://github.com/meng-engine/mlibs", rev = "6bf546f2a20e7556631d6d781df2edf2f42ca700" }
+meng.audio = { git = "https://github.com/meng-engine/meng", rev = "d3c540047968f8121c10587c8d16c16a5926f149", default-features = false }  # read_wav
+mcpplibs.os = "0.4.24"  # omui-bench-beats: curl and gzip run, the corpus's files
 
 # The Web's programs read their input (the markdown corpus) from node's file system.
 [target.'cfg(os = "emscripten")'.build]
