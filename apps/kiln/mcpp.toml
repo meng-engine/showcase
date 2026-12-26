@@ -38,31 +38,31 @@ sources  = ["src/*/*.cppm", "src/*/*.cpp"]
 cxxflags = ["-ffp-contract=off", "-fno-fast-math"]
 
 [dependencies]
-meng.input = { git = "https://github.com/meng-engine/meng", rev = "d3c540047968f8121c10587c8d16c16a5926f149" }
-meng.runtime = { git = "https://github.com/meng-engine/meng", rev = "d3c540047968f8121c10587c8d16c16a5926f149" }
+meng.input = { git = "https://github.com/meng-engine/meng", rev = "2352f0412adb7378e79391da3226627092d49ba8" }
+meng.runtime = { git = "https://github.com/meng-engine/meng", rev = "2352f0412adb7378e79391da3226627092d49ba8" }
 # rigid, verbs: the simulation's; world-agent: the matter as a subject beside the game; decor: the picture's scenery.
-meng.cellular = { git = "https://github.com/meng-engine/meng", rev = "d3c540047968f8121c10587c8d16c16a5926f149", features = ["rigid", "verbs", "world-agent", "decor"] }
-"meng.cellular.present" = { git = "https://github.com/meng-engine/meng", rev = "d3c540047968f8121c10587c8d16c16a5926f149", features = ["world"] }
-meng.matter = { git = "https://github.com/meng-engine/meng", rev = "d3c540047968f8121c10587c8d16c16a5926f149", features = ["appearance"] }
-meng.audio = { git = "https://github.com/meng-engine/meng", rev = "d3c540047968f8121c10587c8d16c16a5926f149" }
-mrender = { git = "https://github.com/meng-engine/mrender", rev = "651aa09c05dc3c37b70ba840313cb08b01cad189" }
-mlibs.pipeline = { git = "https://github.com/meng-engine/mlibs", rev = "6bf546f2a20e7556631d6d781df2edf2f42ca700" }
-mlibs.geom = { git = "https://github.com/meng-engine/mlibs", rev = "6bf546f2a20e7556631d6d781df2edf2f42ca700" }
-meng.agent = { git = "https://github.com/meng-engine/magent", rev = "e872c5ec20fa4e6171b4635689e3440a815c39f2" }
-mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "6bf546f2a20e7556631d6d781df2edf2f42ca700" }
-mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "6bf546f2a20e7556631d6d781df2edf2f42ca700" }
-mlibs.xdef = { git = "https://github.com/meng-engine/mlibs", rev = "6bf546f2a20e7556631d6d781df2edf2f42ca700" }  # a snapshot's format checked first (D-209)
+meng.cellular = { git = "https://github.com/meng-engine/meng", rev = "2352f0412adb7378e79391da3226627092d49ba8", features = ["rigid", "verbs", "world-agent", "decor"] }
+"meng.cellular.present" = { git = "https://github.com/meng-engine/meng", rev = "2352f0412adb7378e79391da3226627092d49ba8", features = ["world"] }
+meng.matter = { git = "https://github.com/meng-engine/meng", rev = "2352f0412adb7378e79391da3226627092d49ba8", features = ["appearance"] }
+meng.audio = { git = "https://github.com/meng-engine/meng", rev = "2352f0412adb7378e79391da3226627092d49ba8" }
+mrender = { git = "https://github.com/meng-engine/mrender", rev = "09bcac18bc4c0b97ebecfbb0ab1744a2e839711e" }
+mlibs.pipeline = { git = "https://github.com/meng-engine/mlibs", rev = "40dc29a663c06b24a0fccced62d62155fff4944c" }
+mlibs.geom = { git = "https://github.com/meng-engine/mlibs", rev = "40dc29a663c06b24a0fccced62d62155fff4944c" }
+meng.agent = { git = "https://github.com/meng-engine/magent", rev = "ee7363c3c1da6ff583f814a9baf65364cf7a61e8" }
+mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "40dc29a663c06b24a0fccced62d62155fff4944c" }
+mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "40dc29a663c06b24a0fccced62d62155fff4944c" }
+mlibs.xdef = { git = "https://github.com/meng-engine/mlibs", rev = "40dc29a663c06b24a0fccced62d62155fff4944c" }  # a snapshot's format checked first (D-209)
 openlifa.openas  = "0.2.8"
 
 [build-dependencies]
-omui.build = { git = "https://github.com/meng-engine/omui", rev = "57326bb1816520baf72d5e39df9b80762b76fa6f", host-module = true }
+omui.build = { git = "https://github.com/meng-engine/omui", rev = "c7057df4a01cac2ad0e4c1e9bb2c6e17e50203c4", host-module = true }
 
 [test]
 programs = "directory"  # tests/kiln/: one program, each file run and filtered as before
 
 [dev-dependencies]
 mcpplibs.mtest   = "0.11.7"
-mlibs.image = { git = "https://github.com/meng-engine/mlibs", rev = "6bf546f2a20e7556631d6d781df2edf2f42ca700" }
+mlibs.image = { git = "https://github.com/meng-engine/mlibs", rev = "40dc29a663c06b24a0fccced62d62155fff4944c" }
 # tests/picture_test.cpp: the picture under the presentation contract.
-mlibs.cts = { git = "https://github.com/meng-engine/mlibs", rev = "6bf546f2a20e7556631d6d781df2edf2f42ca700" }
-meng.playtest = { git = "https://github.com/meng-engine/meng", rev = "d3c540047968f8121c10587c8d16c16a5926f149" }
+mlibs.cts = { git = "https://github.com/meng-engine/mlibs", rev = "40dc29a663c06b24a0fccced62d62155fff4944c" }
+meng.playtest = { git = "https://github.com/meng-engine/meng", rev = "2352f0412adb7378e79391da3226627092d49ba8" }
