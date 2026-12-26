@@ -1,0 +1,88 @@
+# showcase.bench — the framework's benchmarks: what a frame of the 1000-node
+# dashboard costs at 1080p on the CPU (M1 acceptance ⑤), the pieces alone,
+# and what tracing and logging cost when off. Each is a case of mtest's whose
+# budgets (budgets.bench.xdef.json, for release builds) are the case's bounds:
+#
+#   OMUI_BENCH=1 mcpp test -p showcase.bench --profile release budgets
+[package]
+namespace   = "showcase"
+name        = "bench"
+version     = "0.1.0"
+description = "openmui benchmarks: frame costs, pieces alone, reports and budgets"
+license     = "Apache-2.0"
+
+[package.metadata.openmui]
+maturity = "stable"  # release plan §2.1: stable, preview or experimental (lint maturity)
+separate = "product: the benchmarks"
+kind = "tool"
+
+[targets.showcase-bench]
+kind = "lib"
+
+[build]
+sources = ["src/*.cppm", "src/*.cpp"]
+
+[dependencies]
+# The measuring is mtest's (bench::laps): the scenes' loop is its, in the library and in its tests.
+mcpplibs.mtest = "0.11.7"
+mrender.text = { git = "https://github.com/meng-engine/mrender", rev = "1ca5834f0179e89a52938f400b1a5f7900d90bf4" }
+mrender.scene = { git = "https://github.com/meng-engine/mrender", rev = "1ca5834f0179e89a52938f400b1a5f7900d90bf4" }
+"mrender.mesh" = { git = "https://github.com/meng-engine/mrender", rev = "1ca5834f0179e89a52938f400b1a5f7900d90bf4" }
+"mrender.mesh.gpu" = { git = "https://github.com/meng-engine/mrender", rev = "1ca5834f0179e89a52938f400b1a5f7900d90bf4" }
+mrender.film = { git = "https://github.com/meng-engine/mrender", rev = "1ca5834f0179e89a52938f400b1a5f7900d90bf4" }
+mrender.particle = { git = "https://github.com/meng-engine/mrender", rev = "1ca5834f0179e89a52938f400b1a5f7900d90bf4" }
+mlibs.simulation = { git = "https://github.com/meng-engine/mlibs", rev = "be0aa312b283c04688712839196469b274e3573e" }
+mlibs.dynamics = { git = "https://github.com/meng-engine/mlibs", rev = "be0aa312b283c04688712839196469b274e3573e" }
+meng.dynamics = { git = "https://github.com/meng-engine/meng", rev = "d577d31d67e5c08a5a3e6cb51c9e73c718caf91f", features = ["rigid", "rigid3"] }
+# Navigation beside Detour called directly (simulation/nav-crowd-64), on the scenes of its conformance package.
+meng.nav = { git = "https://github.com/meng-engine/meng", rev = "d577d31d67e5c08a5a3e6cb51c9e73c718caf91f" }
+"meng.nav.cts" = { git = "https://github.com/meng-engine/meng", rev = "d577d31d67e5c08a5a3e6cb51c9e73c718caf91f" }
+# Skeletal animation (motion/skeleton-*): ACL's playback beside the raw channels, and a crowd's whole step.
+"sunrisepeak.hanim.skeleton" = { git = "https://github.com/Sunrisepeak/hanim", rev = "bbf7e99742503d58f1650ef1dbb2331f3310cf51" }
+"sunrisepeak.hanim.skeleton.cts" = { git = "https://github.com/Sunrisepeak/hanim", rev = "bbf7e99742503d58f1650ef1dbb2331f3310cf51" }
+# With the lattice as a carrier of matter (simulation/matter-lattice-*), and a field of it as an agent's subject
+# with its record of causes (simulation/matter-256-causes; the feature implies `matter` and `agent`); and the
+# whole 2D world, its bodies made of the lattice's cells (simulation/world-128x64-frame; the feature `rigid`).
+meng.cellular = { git = "https://github.com/meng-engine/meng", rev = "d577d31d67e5c08a5a3e6cb51c9e73c718caf91f", features = ["matter-agent", "rigid"] }
+meng.matter = { git = "https://github.com/meng-engine/meng", rev = "d577d31d67e5c08a5a3e6cb51c9e73c718caf91f" }
+# With matter's look as a shade on the lattice's presenter (simulation/matter-256-shade).
+"meng.cellular.present" = { git = "https://github.com/meng-engine/meng", rev = "d577d31d67e5c08a5a3e6cb51c9e73c718caf91f" }
+omui.sdk = { git = "https://github.com/meng-engine/omui", rev = "6c02a5bf2ef627acb20d40155d5b62bb34e38993" }
+mlibs.text.harfbuzz = { git = "https://github.com/meng-engine/mlibs", rev = "be0aa312b283c04688712839196469b274e3573e" }  # the shaper its scenes' fonts are read with
+omui.core = { git = "https://github.com/meng-engine/omui", rev = "6c02a5bf2ef627acb20d40155d5b62bb34e38993", default-features = false, features = ["hanim"] }
+# What participants do, as its book tells it (ui/presence/acts-8).
+meng.agent = { git = "https://github.com/meng-engine/magent", rev = "fc4beaa7320455708790226341f14af848b422e3" }
+# The mirror assistive technology reads (core/list-scroll/reading).
+omui.accessibility = { git = "https://github.com/meng-engine/omui", rev = "6c02a5bf2ef627acb20d40155d5b62bb34e38993" }
+mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "be0aa312b283c04688712839196469b274e3573e" }
+# The host's parallel-for a cellular step takes (simulation/matter-1024-*).
+mlibs.memory = { git = "https://github.com/meng-engine/mlibs", rev = "be0aa312b283c04688712839196469b274e3573e" }
+mlibs.markdown = { git = "https://github.com/meng-engine/mlibs", rev = "be0aa312b283c04688712839196469b274e3573e" }
+meng.audio = { git = "https://github.com/meng-engine/meng", rev = "d577d31d67e5c08a5a3e6cb51c9e73c718caf91f" }
+sunrisepeak.hanim = { git = "https://github.com/Sunrisepeak/hanim", rev = "bbf7e99742503d58f1650ef1dbb2331f3310cf51", features = ["timeline"] }
+"sunrisepeak.hanim.visual" = { git = "https://github.com/Sunrisepeak/hanim", rev = "bbf7e99742503d58f1650ef1dbb2331f3310cf51" }  # hanim.render.vector, the bridge to mrender (modules/visual)
+"meng.audio.timeline" = { git = "https://github.com/meng-engine/meng", rev = "d577d31d67e5c08a5a3e6cb51c9e73c718caf91f" }
+omui.ui.canvas = { git = "https://github.com/meng-engine/omui", rev = "6c02a5bf2ef627acb20d40155d5b62bb34e38993" }
+omui.ui.graph = { git = "https://github.com/meng-engine/omui", rev = "6c02a5bf2ef627acb20d40155d5b62bb34e38993" }  # a large graph under the pointer (ui/graph/hover)
+mlibs.statechart = { git = "https://github.com/meng-engine/mlibs", rev = "be0aa312b283c04688712839196469b274e3573e" }  # canvas-kit/behavior-event: a behaviour's event on its chart (CV1.8)
+omui.gallery.markdown_wall = { git = "https://github.com/meng-engine/omui", rev = "6c02a5bf2ef627acb20d40155d5b62bb34e38993" }
+omui.gallery.style_gallery = { git = "https://github.com/meng-engine/omui", rev = "6c02a5bf2ef627acb20d40155d5b62bb34e38993" }
+showcase.fighting = { path = "../../apps/fighting" }
+showcase.widget_breakout.headless = { path = "../../apps/widget-breakout/headless" }  # its simulation (src/sim)
+# A frame of the FPS slice on a device (game/quay-frame-1080p-gpu, D-187).
+showcase.quay = { path = "../../apps/quay" }  # its picture
+# A chunked world branched and stepped (world/chunked-*).
+meng.world = { git = "https://github.com/meng-engine/meng", rev = "d577d31d67e5c08a5a3e6cb51c9e73c718caf91f" }
+"gongfu" = { git = "https://github.com/meng-engine/gongfu", rev = "05e2444f6831a37665cc29b1dc5280d1c77cfeb4" }
+"gongfu.present2d" = { git = "https://github.com/meng-engine/gongfu", rev = "05e2444f6831a37665cc29b1dc5280d1c77cfeb4" }
+omui.theme = { git = "https://github.com/meng-engine/omui", rev = "6c02a5bf2ef627acb20d40155d5b62bb34e38993" }  # with its packs
+mlibs.rhi = { git = "https://github.com/meng-engine/mlibs", rev = "be0aa312b283c04688712839196469b274e3573e" }
+mrender.rhi.sdl = { git = "https://github.com/meng-engine/mrender", rev = "1ca5834f0179e89a52938f400b1a5f7900d90bf4" }
+mcpplibs.os           = "0.4.24"
+
+
+
+# The declared data kinds this package owns (mlibs.xdef registry, D-209): each kind and its major
+# version, and the define module a data module imports each from (none: only tools write it).
+[package.metadata.openmui.xdef]
+kinds = { bench = 1 }

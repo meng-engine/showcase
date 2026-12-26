@@ -1,0 +1,40 @@
+# The fight as a game on its own (the release plan's RC2.11, D-162): a match between two of the work's fighters —
+# the seat's player on the left, gongfu.ai's computer on the right — as meng.runtime plays it: stepped with no
+# interface, sought back and branched ahead, and played by an agent on a person's tier (a fifth of a second's
+# reaction, ten actions a second) as a person plays. One package: the game is one file and its fighters, carried by
+# gongfu.rules as the window's are.
+[package]
+namespace   = "showcase.fighting"
+name        = "headless"
+version     = "0.1.0"
+description = "The fight on its own: a match of the work's fighters (the seat against gongfu.ai's computer) as a game the runtime steps, rewinds and branches, and an agent plays on a person's tier"
+license     = "Apache-2.0"
+platforms   = ["linux", "macos", "windows", "emscripten"]
+repo        = "https://github.com/meng-engine/showcase"
+
+[package.metadata.openmui]
+maturity = "experimental"  # release plan §2.1: stable, preview or experimental (lint maturity)
+separate = "product: the fight on its own, headless (the game without its window)"
+
+[targets.fighting-headless]
+kind = "lib"
+
+[build]
+sources  = ["src/*.cppm", "src/*.cpp"]
+cxxflags = ["-ffp-contract=off", "-fno-fast-math"]
+
+[dependencies]
+gongfu = { git = "https://github.com/meng-engine/gongfu", rev = "05e2444f6831a37665cc29b1dc5280d1c77cfeb4" }
+"gongfu.data" = { git = "https://github.com/meng-engine/gongfu", rev = "05e2444f6831a37665cc29b1dc5280d1c77cfeb4" }
+meng.runtime = { git = "https://github.com/meng-engine/meng", rev = "d577d31d67e5c08a5a3e6cb51c9e73c718caf91f" }
+meng.input = { git = "https://github.com/meng-engine/meng", rev = "d577d31d67e5c08a5a3e6cb51c9e73c718caf91f" }
+mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "be0aa312b283c04688712839196469b274e3573e" }
+
+[build-dependencies]
+gongfu.rules = { git = "https://github.com/meng-engine/gongfu", rev = "05e2444f6831a37665cc29b1dc5280d1c77cfeb4", host-module = true }
+
+[dev-dependencies]
+mcpplibs.mtest  = "0.11.7"
+meng.agent = { git = "https://github.com/meng-engine/magent", rev = "fc4beaa7320455708790226341f14af848b422e3" }
+"meng.agent.cts" = { git = "https://github.com/meng-engine/magent", rev = "fc4beaa7320455708790226341f14af848b422e3" }
+mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "be0aa312b283c04688712839196469b274e3573e" }

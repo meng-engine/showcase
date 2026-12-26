@@ -1,0 +1,69 @@
+# showcase.bench.competitors — our side of the comparisons with the best of each
+# field, beside theirs (js/: pinned in package.json). Programs of their own,
+# apart from showcase.bench, because showcase.bench's dependencies do not all run on
+# the Web and these must: the Web's comparison runs in the same JavaScript
+# engine as the competitor.
+#
+#   showcase-devtools bench competitors      everything, three runs each
+[package]
+namespace   = "showcase.bench"
+name        = "competitors"
+version     = "0.1.0"
+description = "omui's side of the competitor benchmarks: hanim's motion and its Lottie-like playback, mrender's vector raster and mlibs.markdown, native and on the Web"
+license     = "Apache-2.0"
+platforms   = ["linux", "macos", "windows", "emscripten"]
+
+[package.metadata.openmui]
+maturity = "stable"  # release plan §2.1: stable, preview or experimental (lint maturity)
+separate = "product: the competitors' benchmarks, their libraries kept from ours"
+kind = "tool"
+
+[targets.omui-bench-motion]
+kind = "bin"
+main = "src/motion.cpp"
+
+[targets.omui-bench-vector]
+kind = "bin"
+main = "src/vector.cpp"
+
+[targets.omui-bench-lottie]
+kind = "bin"
+main = "src/lottie.cpp"
+
+[targets.omui-bench-beats]
+kind = "bin"
+main = "src/beats.cpp"
+
+[targets.omui-bench-machine]
+kind = "bin"
+main = "src/machine.cpp"
+
+[targets.omui-bench-seek]
+kind = "bin"
+main = "src/seek.cpp"
+
+[targets.omui-bench-markdown]
+kind = "bin"
+main = "src/markdown.cpp"
+
+[dependencies]
+mcpplibs.cmdline = "0.7.0"
+sunrisepeak.hanim = { git = "https://github.com/Sunrisepeak/hanim", rev = "bbf7e99742503d58f1650ef1dbb2331f3310cf51", features = ["machine"] }  # the machine: Rive's light switch
+# hanim.render.vector, the bridge to mrender (modules/visual); `lottie`: a Lottie corpus beside ThorVG (--corpus)
+"sunrisepeak.hanim.visual" = { git = "https://github.com/Sunrisepeak/hanim", rev = "bbf7e99742503d58f1650ef1dbb2331f3310cf51", features = ["lottie"] }
+"sunrisepeak.hanim.skeleton" = { git = "https://github.com/Sunrisepeak/hanim", rev = "bbf7e99742503d58f1650ef1dbb2331f3310cf51" }  # the seeks beside three.js and Blender
+mlibs.lottie = { git = "https://github.com/meng-engine/mlibs", rev = "be0aa312b283c04688712839196469b274e3573e" }
+mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "be0aa312b283c04688712839196469b274e3573e" }
+mrender = { git = "https://github.com/meng-engine/mrender", rev = "1ca5834f0179e89a52938f400b1a5f7900d90bf4" }
+mlibs.geom = { git = "https://github.com/meng-engine/mlibs", rev = "be0aa312b283c04688712839196469b274e3573e" }
+mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "be0aa312b283c04688712839196469b274e3573e" }
+mlibs.math = { git = "https://github.com/meng-engine/mlibs", rev = "be0aa312b283c04688712839196469b274e3573e" }
+mlibs.image = { git = "https://github.com/meng-engine/mlibs", rev = "be0aa312b283c04688712839196469b274e3573e" }
+mlibs.markdown = { git = "https://github.com/meng-engine/mlibs", rev = "be0aa312b283c04688712839196469b274e3573e" }
+mlibs.signal = { git = "https://github.com/meng-engine/mlibs", rev = "be0aa312b283c04688712839196469b274e3573e" }
+meng.audio = { git = "https://github.com/meng-engine/meng", rev = "d577d31d67e5c08a5a3e6cb51c9e73c718caf91f", default-features = false }  # read_wav
+mcpplibs.os = "0.4.24"  # omui-bench-beats: curl and gzip run, the corpus's files
+
+# The Web's programs read their input (the markdown corpus) from node's file system.
+[target.'cfg(os = "emscripten")'.build]
+ldflags = ["-sNODERAWFS=1"]
