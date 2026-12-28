@@ -1,0 +1,41 @@
+# Quay on this machine's device (the FPS slice design, F3): the game drawn by mrender.mesh.gpu through SDL_GPU —
+# a signature shot played by the guide and written frame by frame, the same every run (`quay-play shot`); a window's
+# recording replayed (`quay-play replay`); the device held to the reference, and the window (`window`) on a real
+# SDL3 window's device. SDL_GPU is the native systems' device here, so this member is the desktop's.
+[package]
+namespace   = "showcase.quay"
+name        = "play"
+version     = "0.1.0"
+description = "quay-play: the signature shot on this machine's device, a window's recording replayed; the device held to the reference"
+license     = "Apache-2.0"
+platforms   = ["linux", "macos", "windows"]
+repo        = "https://github.com/meng-engine/showcase"
+
+[package.metadata.openmui]
+maturity = "preview"  # release plan §2.1: stable, preview or experimental (lint maturity)
+separate = "platform: Quay played on SDL's device, native only"
+
+[targets.quay-play]
+kind = "bin"
+main = "src/entry/main.cpp"
+
+[build]
+sources  = ["src/*.cppm", "src/*.cpp"]
+cxxflags = ["-ffp-contract=off", "-fno-fast-math"]
+
+[dependencies]
+mlibs.text.fonts = { git = "https://github.com/meng-engine/mlibs", rev = "be0aa312b283c04688712839196469b274e3573e" }  # every script it shows carried with it (D-214)
+showcase.quay = { path = ".." }
+omui.sdk = { git = "https://github.com/meng-engine/omui", rev = "6c02a5bf2ef627acb20d40155d5b62bb34e38993" }
+mrender.rhi.sdl = { git = "https://github.com/meng-engine/mrender", rev = "1ca5834f0179e89a52938f400b1a5f7900d90bf4" }
+mlibs.rhi = { git = "https://github.com/meng-engine/mlibs", rev = "be0aa312b283c04688712839196469b274e3573e" }
+mlibs.image = { git = "https://github.com/meng-engine/mlibs", rev = "be0aa312b283c04688712839196469b274e3573e" }
+mcpplibs.cmdline = "0.7.0"
+mcpplibs.os      = "0.4.24"
+
+[dev-dependencies]
+showcase.quay.window = { path = "../window" }
+mlibs.text.harfbuzz = { git = "https://github.com/meng-engine/mlibs", rev = "be0aa312b283c04688712839196469b274e3573e" }  # the shaper its tests draw text with (mlibs.text's slot)
+mcpplibs.mtest = "0.11.7"
+omui.host.sdl3 = { git = "https://github.com/meng-engine/omui", rev = "6c02a5bf2ef627acb20d40155d5b62bb34e38993" }
+"omui.host.sdl3.gpu" = { git = "https://github.com/meng-engine/omui", rev = "6c02a5bf2ef627acb20d40155d5b62bb34e38993" }  # the GPU path, installed by the test as the SDK installs it

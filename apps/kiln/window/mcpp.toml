@@ -1,0 +1,49 @@
+# Kiln in a window (the release plan's RC2.5): Mui's cavern played with keys, the mouse or a gamepad, drawn each
+# frame (the picture's display list on the CPU), heard through the system's output; every frame's input recorded,
+# so the window's game and the headless game are the same bits. And kiln-play (D-186): the game with no window as a
+# program an agent talks to with a pipe — a JSON request a line, the records of its answer. Both are the native
+# systems' only (a window, a command line and standard input); the game itself, which also builds for the Web, is
+# showcase/kiln (D-99).
+[package]
+namespace   = "showcase.kiln"
+name        = "window"
+version     = "0.1.0"
+description = "Kiln in a window (keys, mouse, gamepad; drawn and heard; its recording the headless game) and kiln-play, the game over lines"
+license     = "Apache-2.0"
+repo        = "https://github.com/meng-engine/showcase"
+
+[package.metadata.openmui]
+maturity = "preview"  # release plan §2.1: stable, preview or experimental (lint maturity)
+separate = "platform: Kiln's window program, native only (the game itself runs on the Web)"
+
+[targets.showcase-kiln-window]
+kind = "lib"
+
+[targets.kiln]
+kind = "bin"
+main = "src/entry/main.cpp"
+
+[targets.kiln-play]
+kind = "bin"
+main = "src/entry/play.cpp"
+
+[build]
+sources  = ["src/*.cppm", "src/*.cpp"]
+cxxflags = ["-ffp-contract=off", "-fno-fast-math"]
+
+[dependencies]
+mlibs.text.fonts = { git = "https://github.com/meng-engine/mlibs", rev = "be0aa312b283c04688712839196469b274e3573e" }  # every script it shows carried with it (D-214)
+showcase.kiln = { path = ".." }
+meng.runtime = { git = "https://github.com/meng-engine/meng", rev = "d577d31d67e5c08a5a3e6cb51c9e73c718caf91f", features = ["lines"] }  # kiln-play's
+meng.agent = { git = "https://github.com/meng-engine/magent", rev = "fc4beaa7320455708790226341f14af848b422e3" }
+omui.sdk = { git = "https://github.com/meng-engine/omui", rev = "6c02a5bf2ef627acb20d40155d5b62bb34e38993" }
+meng.ui = { git = "https://github.com/meng-engine/meng", rev = "d577d31d67e5c08a5a3e6cb51c9e73c718caf91f", features = ["game"] }
+mrender = { git = "https://github.com/meng-engine/mrender", rev = "1ca5834f0179e89a52938f400b1a5f7900d90bf4" }
+mcpplibs.cmdline = "0.7.0"
+mcpplibs.os      = "0.4.24"
+
+[dev-dependencies]
+mlibs.text.harfbuzz = { git = "https://github.com/meng-engine/mlibs", rev = "be0aa312b283c04688712839196469b274e3573e" }  # the shaper its tests draw text with (mlibs.text's slot)
+mcpplibs.mtest = "0.11.7"
+omui.host.headless = { git = "https://github.com/meng-engine/omui", rev = "6c02a5bf2ef627acb20d40155d5b62bb34e38993" }
+mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "be0aa312b283c04688712839196469b274e3573e" }
