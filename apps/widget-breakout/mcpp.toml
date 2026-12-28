@@ -41,24 +41,24 @@ cxxflags = ["-ffp-contract=off", "-fno-fast-math"]
 [dependencies]
 mlibs.text.fonts = { git = "https://github.com/meng-engine/mlibs", rev = "e05e0be3d5a55177f33a4b91c75a191fce3cbcfc" }  # every script it shows carried with it (D-214)
 mcpplibs.cmdline = "0.7.0"
-mrender.text = { git = "https://github.com/meng-engine/mrender", rev = "f315a4844647579c7f6ac59a633bc9cc7ce58276" }
+mrender.text = { git = "https://github.com/meng-engine/mrender", rev = "1df5ceca9aa39011e22cb8237bd4fad15e38b6db" }
 mlibs.math = { git = "https://github.com/meng-engine/mlibs", rev = "e05e0be3d5a55177f33a4b91c75a191fce3cbcfc" }
 mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "e05e0be3d5a55177f33a4b91c75a191fce3cbcfc" }
-omui.sdk = { git = "https://github.com/meng-engine/omui", rev = "9b9280874e2b026601847bb429c59fc631d8faf4" }
+omui.sdk = { git = "https://github.com/meng-engine/omui", rev = "033c0fccef11113f4f7bffa3ebd708faf1c2fd22" }
 # The game itself, as it runs with no interface (meng.runtime): the window shows that same game (D-162).
 showcase.widget_breakout.headless = { path = "headless" }
-meng.input = { git = "https://github.com/meng-engine/meng", rev = "3ee2fa30535e489db8e66928ac438ddc33d8ebe3" }
-meng.ui = { git = "https://github.com/meng-engine/meng", rev = "3ee2fa30535e489db8e66928ac438ddc33d8ebe3" }
-omui.theme = { git = "https://github.com/meng-engine/omui", rev = "9b9280874e2b026601847bb429c59fc631d8faf4" }
-omui.ui.canvas = { git = "https://github.com/meng-engine/omui", rev = "9b9280874e2b026601847bb429c59fc631d8faf4" }
-meng.audio = { git = "https://github.com/meng-engine/meng", rev = "3ee2fa30535e489db8e66928ac438ddc33d8ebe3" }
-omui.abi = { git = "https://github.com/meng-engine/omui", rev = "9b9280874e2b026601847bb429c59fc631d8faf4" }
-omui.lang = { git = "https://github.com/meng-engine/omui", rev = "9b9280874e2b026601847bb429c59fc631d8faf4" }
-"omui.lang.js" = { git = "https://github.com/meng-engine/omui", rev = "9b9280874e2b026601847bb429c59fc631d8faf4" }
-"meng.audio.device" = { git = "https://github.com/meng-engine/meng", rev = "3ee2fa30535e489db8e66928ac438ddc33d8ebe3" }
+meng.input = { git = "https://github.com/meng-engine/meng", rev = "b1ba8a84689db3eb747dee701cea1ab193c83a6b" }
+meng.ui = { git = "https://github.com/meng-engine/meng", rev = "b1ba8a84689db3eb747dee701cea1ab193c83a6b" }
+omui.theme = { git = "https://github.com/meng-engine/omui", rev = "033c0fccef11113f4f7bffa3ebd708faf1c2fd22" }
+omui.ui.canvas = { git = "https://github.com/meng-engine/omui", rev = "033c0fccef11113f4f7bffa3ebd708faf1c2fd22" }
+meng.audio = { git = "https://github.com/meng-engine/meng", rev = "b1ba8a84689db3eb747dee701cea1ab193c83a6b" }
+omui.abi = { git = "https://github.com/meng-engine/omui", rev = "033c0fccef11113f4f7bffa3ebd708faf1c2fd22" }
+omui.lang = { git = "https://github.com/meng-engine/omui", rev = "033c0fccef11113f4f7bffa3ebd708faf1c2fd22" }
+"omui.lang.js" = { git = "https://github.com/meng-engine/omui", rev = "033c0fccef11113f4f7bffa3ebd708faf1c2fd22" }
+"meng.audio.device" = { git = "https://github.com/meng-engine/meng", rev = "b1ba8a84689db3eb747dee701cea1ab193c83a6b" }
 
 [build-dependencies]
-omui.build = { git = "https://github.com/meng-engine/omui", rev = "9b9280874e2b026601847bb429c59fc631d8faf4", host-module = true }
+omui.build = { git = "https://github.com/meng-engine/omui", rev = "033c0fccef11113f4f7bffa3ebd708faf1c2fd22", host-module = true }
 mlibs.build = { git = "https://github.com/meng-engine/mlibs", rev = "e05e0be3d5a55177f33a4b91c75a191fce3cbcfc", host-module = true }  # its sounds and music: modules, carried as what they give
 openlifa.openmui = { git = "https://github.com/openlifa/openmui", rev = "46f045e38c248f6da09bd2e28c86e11a7c929d92" }  # its registry/: what the contracts are generated against
 

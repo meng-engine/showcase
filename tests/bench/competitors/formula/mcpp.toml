@@ -29,10 +29,10 @@ cxxflags = ["-ffp-contract=off", "-fno-fast-math"]
 
 [dependencies]
 mcpplibs.cmdline = "0.7.0"
-sunrisepeak.hanim = { git = "https://github.com/Sunrisepeak/hanim", rev = "a2a3ba853ea67b4c290bbc334715150ed20482e1" }
-"sunrisepeak.hanim.math" = { git = "https://github.com/Sunrisepeak/hanim", rev = "a2a3ba853ea67b4c290bbc334715150ed20482e1" }
-"sunrisepeak.hanim.visual" = { git = "https://github.com/Sunrisepeak/hanim", rev = "a2a3ba853ea67b4c290bbc334715150ed20482e1", features = ["svg"] }  # hanim.render.vector; hanim.svg draws MathJax's pictures
-mrender = { git = "https://github.com/meng-engine/mrender", rev = "f315a4844647579c7f6ac59a633bc9cc7ce58276" }
+sunrisepeak.hanim = { git = "https://github.com/Sunrisepeak/hanim", rev = "e151f2f32e7fa6563259818fda95b6251378c494" }
+"sunrisepeak.hanim.math" = { git = "https://github.com/Sunrisepeak/hanim", rev = "e151f2f32e7fa6563259818fda95b6251378c494" }
+"sunrisepeak.hanim.visual" = { git = "https://github.com/Sunrisepeak/hanim", rev = "e151f2f32e7fa6563259818fda95b6251378c494", features = ["svg"] }  # hanim.render.vector; hanim.svg draws MathJax's pictures
+mrender = { git = "https://github.com/meng-engine/mrender", rev = "1df5ceca9aa39011e22cb8237bd4fad15e38b6db" }
 mlibs.geom = { git = "https://github.com/meng-engine/mlibs", rev = "e05e0be3d5a55177f33a4b91c75a191fce3cbcfc" }
 mlibs.image = { git = "https://github.com/meng-engine/mlibs", rev = "e05e0be3d5a55177f33a4b91c75a191fce3cbcfc" }
 mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "e05e0be3d5a55177f33a4b91c75a191fce3cbcfc" }

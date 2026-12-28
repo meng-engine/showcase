@@ -34,10 +34,10 @@ cxxflags = ["-ffp-contract=off", "-fno-fast-math"]
 [dependencies]
 mlibs.text.fonts = { git = "https://github.com/meng-engine/mlibs", rev = "e05e0be3d5a55177f33a4b91c75a191fce3cbcfc" }  # every script it shows carried with it (D-214)
 showcase.swarm.headless = { path = "../headless" }
-meng.runtime = { git = "https://github.com/meng-engine/meng", rev = "3ee2fa30535e489db8e66928ac438ddc33d8ebe3", features = ["lines"] }  # swarm-play's
-omui.sdk = { git = "https://github.com/meng-engine/omui", rev = "9b9280874e2b026601847bb429c59fc631d8faf4" }
-meng.ui = { git = "https://github.com/meng-engine/meng", rev = "3ee2fa30535e489db8e66928ac438ddc33d8ebe3", features = ["game"] }
-mrender = { git = "https://github.com/meng-engine/mrender", rev = "f315a4844647579c7f6ac59a633bc9cc7ce58276" }
+meng.runtime = { git = "https://github.com/meng-engine/meng", rev = "b1ba8a84689db3eb747dee701cea1ab193c83a6b", features = ["lines"] }  # swarm-play's
+omui.sdk = { git = "https://github.com/meng-engine/omui", rev = "033c0fccef11113f4f7bffa3ebd708faf1c2fd22" }
+meng.ui = { git = "https://github.com/meng-engine/meng", rev = "b1ba8a84689db3eb747dee701cea1ab193c83a6b", features = ["game"] }
+mrender = { git = "https://github.com/meng-engine/mrender", rev = "1df5ceca9aa39011e22cb8237bd4fad15e38b6db" }
 mlibs.geom = { git = "https://github.com/meng-engine/mlibs", rev = "e05e0be3d5a55177f33a4b91c75a191fce3cbcfc" }
 mcpplibs.cmdline = "0.7.0"
 mcpplibs.os      = "0.4.27"
@@ -47,4 +47,4 @@ mlibs.text.harfbuzz = { git = "https://github.com/meng-engine/mlibs", rev = "e05
 mcpplibs.mtest = "0.11.7"
 mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "e05e0be3d5a55177f33a4b91c75a191fce3cbcfc" }
 mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "e05e0be3d5a55177f33a4b91c75a191fce3cbcfc" }
-omui.host.headless = { git = "https://github.com/meng-engine/omui", rev = "9b9280874e2b026601847bb429c59fc631d8faf4" }
+omui.host.headless = { git = "https://github.com/meng-engine/omui", rev = "033c0fccef11113f4f7bffa3ebd708faf1c2fd22" }
