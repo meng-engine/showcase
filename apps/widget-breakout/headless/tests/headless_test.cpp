@@ -37,7 +37,7 @@ struct Table {
     Table(std::string name, const std::filesystem::path& directory)
         : game(bo::start(wall_of_bricks())),
           endpoint({.name = std::move(name), .directory = directory, .app = "org.openmui.showcase.widget-breakout", .interface_name = "meng.world@0.1",
-                    .session = [this] { return std::make_unique<agent::SubjectSession>(std::vector<agent::Subject*>{&game}); }}) {}
+                    .session = [this](const auto&) { return std::make_unique<agent::SubjectSession>(std::vector<agent::Subject*>{&game}); }}) {}
 
     [[nodiscard]] bool open() {
         auto started = endpoint.start();
