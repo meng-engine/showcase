@@ -61,7 +61,7 @@ mlibs.math = { git = "https://github.com/meng-engine/mlibs", rev = "310af8699dda
 mlibs.image = { git = "https://github.com/meng-engine/mlibs", rev = "310af8699dda4c65c93207699ee51333f5077f23" }
 mlibs.markdown = { git = "https://github.com/meng-engine/mlibs", rev = "310af8699dda4c65c93207699ee51333f5077f23" }
 mlibs.signal = { git = "https://github.com/meng-engine/mlibs", rev = "310af8699dda4c65c93207699ee51333f5077f23" }
-meng.audio = { git = "https://github.com/meng-engine/meng", rev = "52aee064dee8ef04d7b135ac4f49f151e9a4511d", default-features = false }  # read_wav
+meng.audio = { git = "https://github.com/meng-engine/meng", rev = "d829eb156709a092e63ab50cb8ed8963f710e0f5", default-features = false }  # read_wav
 mcpplibs.os = "0.4.27"  # omui-bench-beats: curl and gzip run, the corpus's files
 
 # The Web's programs read their input (the markdown corpus) from node's file system.

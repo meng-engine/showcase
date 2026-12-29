@@ -34,10 +34,10 @@ cxxflags = ["-ffp-contract=off", "-fno-fast-math"]
 [dependencies]
 mlibs.text.fonts = { git = "https://github.com/meng-engine/mlibs", rev = "310af8699dda4c65c93207699ee51333f5077f23" }  # every script it shows carried with it (D-214)
 showcase.kiln = { path = ".." }
-meng.runtime = { git = "https://github.com/meng-engine/meng", rev = "52aee064dee8ef04d7b135ac4f49f151e9a4511d", features = ["lines"] }  # kiln-play's
+meng.runtime = { git = "https://github.com/meng-engine/meng", rev = "d829eb156709a092e63ab50cb8ed8963f710e0f5", features = ["lines"] }  # kiln-play's
 meng.agent = { git = "https://github.com/meng-engine/magent", rev = "5036c424dd30ae927a42c4a5bf92555ff18d51f3" }
-omui.sdk = { git = "https://github.com/meng-engine/omui", rev = "dc012544d90cfa5e5c0f9bac4cb4700988dabff1" }
-meng.ui = { git = "https://github.com/meng-engine/meng", rev = "52aee064dee8ef04d7b135ac4f49f151e9a4511d", features = ["game"] }
+omui.sdk = { git = "https://github.com/meng-engine/omui", rev = "f7dc38ff07165741783f1c3343ff3af6f0612670" }
+meng.ui = { git = "https://github.com/meng-engine/meng", rev = "d829eb156709a092e63ab50cb8ed8963f710e0f5", features = ["game"] }
 mrender = { git = "https://github.com/meng-engine/mrender", rev = "2e169bbeda4995b2b7680088f01aaaa7053c6617" }
 mcpplibs.cmdline = "0.7.0"
 mcpplibs.os      = "0.4.27"
@@ -45,5 +45,5 @@ mcpplibs.os      = "0.4.27"
 [dev-dependencies]
 mlibs.text.harfbuzz = { git = "https://github.com/meng-engine/mlibs", rev = "310af8699dda4c65c93207699ee51333f5077f23" }  # the shaper its tests draw text with (mlibs.text's slot)
 mcpplibs.mtest = "0.11.7"
-omui.host.headless = { git = "https://github.com/meng-engine/omui", rev = "dc012544d90cfa5e5c0f9bac4cb4700988dabff1" }
+omui.host.headless = { git = "https://github.com/meng-engine/omui", rev = "f7dc38ff07165741783f1c3343ff3af6f0612670" }
 mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "310af8699dda4c65c93207699ee51333f5077f23" }
