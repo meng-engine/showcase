@@ -39,27 +39,27 @@ sources  = ["src/*.cppm", "src/*.cpp"]
 cxxflags = ["-ffp-contract=off", "-fno-fast-math"]
 
 [dependencies]
-mlibs.text.fonts = { git = "https://github.com/meng-engine/mlibs", rev = "eb9f197adfa7bbe02324a17d43b82310ae8a35de" }  # every script it shows carried with it (D-214)
+mlibs.text.fonts = { git = "https://github.com/meng-engine/mlibs", rev = "310af8699dda4c65c93207699ee51333f5077f23" }  # every script it shows carried with it (D-214)
 mcpplibs.cmdline = "0.7.0"
-mrender.text = { git = "https://github.com/meng-engine/mrender", rev = "59ed3dc4ac58290485b7248117c1beeb541f285d" }
-mlibs.math = { git = "https://github.com/meng-engine/mlibs", rev = "eb9f197adfa7bbe02324a17d43b82310ae8a35de" }
-mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "eb9f197adfa7bbe02324a17d43b82310ae8a35de" }
-omui.sdk = { git = "https://github.com/meng-engine/omui", rev = "b0bcbbe6ed4cb04ceca3e551feb9f8954e579952" }
+mrender.text = { git = "https://github.com/meng-engine/mrender", rev = "2e169bbeda4995b2b7680088f01aaaa7053c6617" }
+mlibs.math = { git = "https://github.com/meng-engine/mlibs", rev = "310af8699dda4c65c93207699ee51333f5077f23" }
+mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "310af8699dda4c65c93207699ee51333f5077f23" }
+omui.sdk = { git = "https://github.com/meng-engine/omui", rev = "dc012544d90cfa5e5c0f9bac4cb4700988dabff1" }
 # The game itself, as it runs with no interface (meng.runtime): the window shows that same game (D-162).
 showcase.widget_breakout.headless = { path = "headless" }
-meng.input = { git = "https://github.com/meng-engine/meng", rev = "400c4824b4f5d6093faa853cfa6c880eaaabec15" }
-meng.ui = { git = "https://github.com/meng-engine/meng", rev = "400c4824b4f5d6093faa853cfa6c880eaaabec15" }
-omui.theme = { git = "https://github.com/meng-engine/omui", rev = "b0bcbbe6ed4cb04ceca3e551feb9f8954e579952" }
-omui.ui.canvas = { git = "https://github.com/meng-engine/omui", rev = "b0bcbbe6ed4cb04ceca3e551feb9f8954e579952" }
-meng.audio = { git = "https://github.com/meng-engine/meng", rev = "400c4824b4f5d6093faa853cfa6c880eaaabec15" }
-omui.abi = { git = "https://github.com/meng-engine/omui", rev = "b0bcbbe6ed4cb04ceca3e551feb9f8954e579952" }
-omui.lang = { git = "https://github.com/meng-engine/omui", rev = "b0bcbbe6ed4cb04ceca3e551feb9f8954e579952" }
-"omui.lang.js" = { git = "https://github.com/meng-engine/omui", rev = "b0bcbbe6ed4cb04ceca3e551feb9f8954e579952" }
-"meng.audio.device" = { git = "https://github.com/meng-engine/meng", rev = "400c4824b4f5d6093faa853cfa6c880eaaabec15" }
+meng.input = { git = "https://github.com/meng-engine/meng", rev = "52aee064dee8ef04d7b135ac4f49f151e9a4511d" }
+meng.ui = { git = "https://github.com/meng-engine/meng", rev = "52aee064dee8ef04d7b135ac4f49f151e9a4511d" }
+omui.theme = { git = "https://github.com/meng-engine/omui", rev = "dc012544d90cfa5e5c0f9bac4cb4700988dabff1" }
+omui.ui.canvas = { git = "https://github.com/meng-engine/omui", rev = "dc012544d90cfa5e5c0f9bac4cb4700988dabff1" }
+meng.audio = { git = "https://github.com/meng-engine/meng", rev = "52aee064dee8ef04d7b135ac4f49f151e9a4511d" }
+omui.abi = { git = "https://github.com/meng-engine/omui", rev = "dc012544d90cfa5e5c0f9bac4cb4700988dabff1" }
+omui.lang = { git = "https://github.com/meng-engine/omui", rev = "dc012544d90cfa5e5c0f9bac4cb4700988dabff1" }
+"omui.lang.js" = { git = "https://github.com/meng-engine/omui", rev = "dc012544d90cfa5e5c0f9bac4cb4700988dabff1" }
+"meng.audio.device" = { git = "https://github.com/meng-engine/meng", rev = "52aee064dee8ef04d7b135ac4f49f151e9a4511d" }
 
 [build-dependencies]
-omui.build = { git = "https://github.com/meng-engine/omui", rev = "b0bcbbe6ed4cb04ceca3e551feb9f8954e579952", host-module = true }
-mlibs.build = { git = "https://github.com/meng-engine/mlibs", rev = "eb9f197adfa7bbe02324a17d43b82310ae8a35de", host-module = true }  # its sounds and music: modules, carried as what they give
+omui.build = { git = "https://github.com/meng-engine/omui", rev = "dc012544d90cfa5e5c0f9bac4cb4700988dabff1", host-module = true }
+mlibs.build = { git = "https://github.com/meng-engine/mlibs", rev = "310af8699dda4c65c93207699ee51333f5077f23", host-module = true }  # its sounds and music: modules, carried as what they give
 openlifa.openmui = { git = "https://github.com/openlifa/openmui", rev = "97b469b3bba61b33b827029452d4efe1b1bf3917" }  # its registry/: what the contracts are generated against
 
 [test]
