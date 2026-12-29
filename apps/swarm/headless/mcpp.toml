@@ -23,9 +23,9 @@ sources  = ["src/*.cppm", "src/*.cpp"]
 cxxflags = ["-ffp-contract=off", "-fno-fast-math"]
 
 [dependencies]
-meng.runtime = { git = "https://github.com/meng-engine/meng", rev = "9e2e3136e823067b013d80938074502efaaee3bc" }
-meng.input = { git = "https://github.com/meng-engine/meng", rev = "9e2e3136e823067b013d80938074502efaaee3bc" }
-meng.world = { git = "https://github.com/meng-engine/meng", rev = "9e2e3136e823067b013d80938074502efaaee3bc" }
+meng.runtime = { git = "https://github.com/meng-engine/meng", rev = "400c4824b4f5d6093faa853cfa6c880eaaabec15" }
+meng.input = { git = "https://github.com/meng-engine/meng", rev = "400c4824b4f5d6093faa853cfa6c880eaaabec15" }
+meng.world = { git = "https://github.com/meng-engine/meng", rev = "400c4824b4f5d6093faa853cfa6c880eaaabec15" }
 mlibs.math = { git = "https://github.com/meng-engine/mlibs", rev = "eb9f197adfa7bbe02324a17d43b82310ae8a35de" }
 mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "eb9f197adfa7bbe02324a17d43b82310ae8a35de" }
 
