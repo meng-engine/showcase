@@ -26,8 +26,8 @@ cxxflags = ["-ffp-contract=off", "-fno-fast-math"]
 [dependencies]
 mlibs.text.fonts = { git = "https://github.com/meng-engine/mlibs", rev = "a41a60505eea6bf278fd30af7b561f7cfa485452" }  # every script it shows carried with it (D-214)
 showcase.quay = { path = ".." }
-omui.sdk = { git = "https://github.com/meng-engine/omui", rev = "ded63ba874446567d6e637703b065f4349499eef" }
-mrender.rhi.sdl = { git = "https://github.com/meng-engine/mrender", rev = "41e3aed923f55c2457119d08d7e07359292ada9f" }
+omui.sdk = { git = "https://github.com/meng-engine/omui", rev = "4b935c19211f9347a245ebd20bea624a0b555739" }
+mrender.rhi.sdl = { git = "https://github.com/meng-engine/mrender", rev = "9d15c93013ed8f3c2926e28b9f4944fe5c60e814" }
 mlibs.rhi = { git = "https://github.com/meng-engine/mlibs", rev = "a41a60505eea6bf278fd30af7b561f7cfa485452" }
 mlibs.image = { git = "https://github.com/meng-engine/mlibs", rev = "a41a60505eea6bf278fd30af7b561f7cfa485452" }
 mcpplibs.cmdline = "0.7.0"
@@ -37,6 +37,6 @@ mcpplibs.os      = "0.4.27"
 showcase.quay.window = { path = "../window" }
 mlibs.text.harfbuzz = { git = "https://github.com/meng-engine/mlibs", rev = "a41a60505eea6bf278fd30af7b561f7cfa485452" }  # the shaper its tests draw text with (mlibs.text's slot)
 mcpplibs.mtest = "0.11.7"
-omui.host.desktop = { git = "https://github.com/meng-engine/omui", rev = "ded63ba874446567d6e637703b065f4349499eef" }
-omui.host.sdl3 = { git = "https://github.com/meng-engine/omui", rev = "ded63ba874446567d6e637703b065f4349499eef" }
-"omui.host.sdl3.gpu" = { git = "https://github.com/meng-engine/omui", rev = "ded63ba874446567d6e637703b065f4349499eef" }  # the GPU path, installed by the test as the SDK installs it
+omui.host.desktop = { git = "https://github.com/meng-engine/omui", rev = "4b935c19211f9347a245ebd20bea624a0b555739" }
+omui.host.sdl3 = { git = "https://github.com/meng-engine/omui", rev = "4b935c19211f9347a245ebd20bea624a0b555739" }
+"omui.host.sdl3.gpu" = { git = "https://github.com/meng-engine/omui", rev = "4b935c19211f9347a245ebd20bea624a0b555739" }  # the GPU path, installed by the test as the SDK installs it

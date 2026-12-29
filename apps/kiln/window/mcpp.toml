@@ -34,16 +34,16 @@ cxxflags = ["-ffp-contract=off", "-fno-fast-math"]
 [dependencies]
 mlibs.text.fonts = { git = "https://github.com/meng-engine/mlibs", rev = "a41a60505eea6bf278fd30af7b561f7cfa485452" }  # every script it shows carried with it (D-214)
 showcase.kiln = { path = ".." }
-meng.runtime = { git = "https://github.com/meng-engine/meng", rev = "e40bc96a121bf5997f009c44360ca4271b3b246d", features = ["lines"] }  # kiln-play's
-meng.agent = { git = "https://github.com/meng-engine/magent", rev = "87a12b3c17f15df9a97c2ac98c1f2ca47df75575" }
-omui.sdk = { git = "https://github.com/meng-engine/omui", rev = "ded63ba874446567d6e637703b065f4349499eef" }
-meng.ui = { git = "https://github.com/meng-engine/meng", rev = "e40bc96a121bf5997f009c44360ca4271b3b246d", features = ["game"] }
-mrender = { git = "https://github.com/meng-engine/mrender", rev = "41e3aed923f55c2457119d08d7e07359292ada9f" }
+meng.runtime = { git = "https://github.com/meng-engine/meng", rev = "2e97b631e2b4dba4f7eeac38b701070759f23127", features = ["lines"] }  # kiln-play's
+meng.agent = { git = "https://github.com/meng-engine/magent", rev = "3a944faf93075af1a4e3ce854159c7570a8d6a8b" }
+omui.sdk = { git = "https://github.com/meng-engine/omui", rev = "4b935c19211f9347a245ebd20bea624a0b555739" }
+meng.ui = { git = "https://github.com/meng-engine/meng", rev = "2e97b631e2b4dba4f7eeac38b701070759f23127", features = ["game"] }
+mrender = { git = "https://github.com/meng-engine/mrender", rev = "9d15c93013ed8f3c2926e28b9f4944fe5c60e814" }
 mcpplibs.cmdline = "0.7.0"
 mcpplibs.os      = "0.4.27"
 
 [dev-dependencies]
 mlibs.text.harfbuzz = { git = "https://github.com/meng-engine/mlibs", rev = "a41a60505eea6bf278fd30af7b561f7cfa485452" }  # the shaper its tests draw text with (mlibs.text's slot)
 mcpplibs.mtest = "0.11.7"
-omui.host.headless = { git = "https://github.com/meng-engine/omui", rev = "ded63ba874446567d6e637703b065f4349499eef" }
+omui.host.headless = { git = "https://github.com/meng-engine/omui", rev = "4b935c19211f9347a245ebd20bea624a0b555739" }
 mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "a41a60505eea6bf278fd30af7b561f7cfa485452" }

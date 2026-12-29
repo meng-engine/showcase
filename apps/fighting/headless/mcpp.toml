@@ -24,17 +24,17 @@ sources  = ["src/*.cppm", "src/*.cpp"]
 cxxflags = ["-ffp-contract=off", "-fno-fast-math"]
 
 [dependencies]
-gongfu = { git = "https://github.com/meng-engine/gongfu", rev = "48f44e2ab381502815f8dd4a35393a49fcc3579a" }
-"gongfu.data" = { git = "https://github.com/meng-engine/gongfu", rev = "48f44e2ab381502815f8dd4a35393a49fcc3579a" }
-meng.runtime = { git = "https://github.com/meng-engine/meng", rev = "e40bc96a121bf5997f009c44360ca4271b3b246d" }
-meng.input = { git = "https://github.com/meng-engine/meng", rev = "e40bc96a121bf5997f009c44360ca4271b3b246d" }
+gongfu = { git = "https://github.com/meng-engine/gongfu", rev = "33b9fc065268899f4e8f78fe1566ebdcc29ca8e1" }
+"gongfu.data" = { git = "https://github.com/meng-engine/gongfu", rev = "33b9fc065268899f4e8f78fe1566ebdcc29ca8e1" }
+meng.runtime = { git = "https://github.com/meng-engine/meng", rev = "2e97b631e2b4dba4f7eeac38b701070759f23127" }
+meng.input = { git = "https://github.com/meng-engine/meng", rev = "2e97b631e2b4dba4f7eeac38b701070759f23127" }
 mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "a41a60505eea6bf278fd30af7b561f7cfa485452" }
 
 [build-dependencies]
-gongfu.rules = { git = "https://github.com/meng-engine/gongfu", rev = "48f44e2ab381502815f8dd4a35393a49fcc3579a", host-module = true }
+gongfu.rules = { git = "https://github.com/meng-engine/gongfu", rev = "33b9fc065268899f4e8f78fe1566ebdcc29ca8e1", host-module = true }
 
 [dev-dependencies]
 mcpplibs.mtest  = "0.11.7"
-meng.agent = { git = "https://github.com/meng-engine/magent", rev = "87a12b3c17f15df9a97c2ac98c1f2ca47df75575" }
-"meng.agent.cts" = { git = "https://github.com/meng-engine/magent", rev = "87a12b3c17f15df9a97c2ac98c1f2ca47df75575" }
+meng.agent = { git = "https://github.com/meng-engine/magent", rev = "3a944faf93075af1a4e3ce854159c7570a8d6a8b" }
+"meng.agent.cts" = { git = "https://github.com/meng-engine/magent", rev = "3a944faf93075af1a4e3ce854159c7570a8d6a8b" }
 mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "a41a60505eea6bf278fd30af7b561f7cfa485452" }
