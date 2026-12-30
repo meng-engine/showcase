@@ -18,6 +18,7 @@ import mlibs.markdown;
 import omui.ui.canvas;
 import omui.ui.canvas.kit;
 import omui.ui.graph;
+import omui.ui.text_grid;
 import meng.agent;
 import mlibs.statechart;
 import mlibs.expr;
@@ -1619,6 +1620,57 @@ void add_framework_benchmarks() {
     };
     add("ui/outline-5000/scroll", "a tree of 5,000 rows, the wheel scrolling 60 px every frame at 360×1000: the frame, drawn by the CPU", outline(false));
     add("ui/outline-5000/drag", "the same tree, a row carried over it, 7 px further every frame: the frame, drawn by the CPU", outline(true));
+
+    // A terminal's screen of 200 columns by 60 rows at 1600×1000: every row another text each frame (a program that
+    // writes as fast as it can), every cell in colours of its own beside (the worst there is), or one row alone (typing).
+    enum class Written : std::uint8_t { rows, colours, one };
+    const auto grid = [](Written what, bool on_gpu) {
+        return [what, on_gpu](State& s) {
+            constexpr int columns = 200, rows = 60;
+            std::optional<Gpu> gpu;
+            if (on_gpu) {
+                gpu.emplace(Size{1600, 1000});
+                if (!gpu->ready(s)) return;
+            }
+            HeadlessOptions o = scene_options();
+            o.size = {1600, 1000};
+            Headless h(o);
+            auto     lines = std::make_shared<cells::Lines>(columns, rows);
+            auto     revision = signal(std::int64_t{0});
+            h.mount("main", text_grid({.id = "screen", .label = "Screen", .revision = revision, .grow = 1}, lines));
+            std::minstd_rand        chance{7};
+            std::vector<cells::Cell> row(columns, cells::blank());
+            const auto write = [&](int at) {
+                for (int column = 0; column < columns; ++column) {
+                    cells::Cell& cell = row[static_cast<std::size_t>(column)];
+                    cell.text.assign(1, column % 9 == 8 ? ' ' : static_cast<char>('!' + chance() % 94));
+                    cell.foreground = what == Written::colours ? Color::hex(static_cast<std::uint32_t>(chance() & 0xffffff)) : column / 24 % 2 ? Color::hex(0x2563eb) : Color::transparent();
+                    if (what == Written::colours) cell.background = Color::hex(static_cast<std::uint32_t>(chance() & 0xffffff));
+                }
+                lines->put(at, row);
+            };
+            for (int at = 0; at < rows; ++at) write(at);
+            revision.set(1);
+            h.settle();
+            if (!on_gpu) (void)h.pixels();
+            mrender::text::GlyphCache glyphs(h.runtime().fonts());
+            while (s.next()) {
+                s.pause();
+                if (what == Written::one) write(rows / 2);
+                else
+                    for (int at = 0; at < rows; ++at) write(at);
+                revision.set(revision.peek() + 1);
+                s.resume();
+                frame_counters(s, h.step(), &h.runtime());
+                if (on_gpu) gpu->draw(s, h.runtime().display_list(), {&h.runtime().images(), &glyphs}, Color::white());
+                else (void)h.pixels();
+            }
+        };
+    };
+    add("ui/text-grid/rows", "a terminal of 200×60 cells, every row another text each frame at 1600×1000: the frame, drawn by the CPU", grid(Written::rows, false));
+    add("ui/text-grid/rows-gpu", "the same, the GPU drawing every frame (submitted and waited for)", grid(Written::rows, true));
+    add("ui/text-grid/colours", "the same with a colour and a ground of its own in every cell, the worst there is, drawn by the CPU", grid(Written::colours, false));
+    add("ui/text-grid/one-row", "the same screen, one row written each frame: typing", grid(Written::one, false));
 
     const auto live = [](bool on_gpu) {
         return [on_gpu](State& s) {
